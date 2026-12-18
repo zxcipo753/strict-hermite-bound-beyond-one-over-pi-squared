@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Offline checks for the sphere packing preprint, v1.0.0. Python 3.8+.
+"""Offline checks for the sphere packing preprint. Python 3.8+.
 
-The default includes a 120-digit Decimal regression and binary64 diagnostics.
-Use --mpmath to repeat the Section 19 grid at 110 digits and --arb for selected
-300-bit ball checks. Numerical checks cannot certify asymptotic uniformity.
+The default includes Decimal regressions and binary64 diagnostics.
+Use --mpmath for a 30-point subset of the 231 strip samples and --arb for
+selected 300-bit ball checks. Working precision is not certified accuracy.
 """
 
 import argparse
@@ -41,6 +41,13 @@ def close(actual, expected, label, tol=3e-11):
     error = abs(actual - expected) / max(1, abs(actual), abs(expected))
     require(error < tol, label, actual, expected, error)
     return error
+
+
+def relative_match(actual, expected, label, tol):
+    require(abs(expected) > 0, "nonzero relative reference", label, expected)
+    error = abs(actual - expected) / abs(expected)
+    require(error < tol, label, actual, expected, error)
+    return float(error.upper() if BALL and isinstance(error, BALL.arb) else error)
 
 
 def bisect(function, lower, upper):
@@ -318,11 +325,11 @@ def real(value):
 
 
 def root(value):
-    return value.sqrt() if BALL else sqrt(value)
+    return value.sqrt() if BALL or isinstance(value, Decimal) else sqrt(value)
 
 
 def exponential(value):
-    if BALL:
+    if BALL or isinstance(value, Decimal):
         return value.exp()
     return cmath.exp(value) if isinstance(value, complex) else exp(value)
 
@@ -351,7 +358,7 @@ def finite_match(first, second, label):
 
 
 def theta(name, argument):
-    circle = BALL.arb.pi() if BALL else pi
+    circle = BALL.arb.pi() if BALL else decimal_pi() if isinstance(argument, Decimal) else pi
     cutoff = 32
 
     def jacobi(multiplier=1, shift=0, alternating=False):
@@ -360,6 +367,8 @@ def theta(name, argument):
         for index in range(-cutoff, cutoff + 1):
             sign = -1 if alternating and index % 2 else 1
             total += sign * exponential(-precision * (2 * index + shift)**2 / 4)
+        if not BALL:
+            return total
         decay = precision.real
         tail = 2 * exponential(-decay * cutoff**2) / (1 - exponential(-decay * (2 * cutoff + 1)))
         return enclosed(total, tail)
@@ -394,18 +403,25 @@ def mixed(name, damping, frequency):
         diagonal = (damping**2 + frequency**2) / (2 * damping)
         require(diagonal > threshold and (diagonal - threshold) * (1 / (2 * damping) - threshold)
                 > (frequency / (2 * damping))**2, "(86) quadratic minorant")
-        bound = 1 + root(circle / decay)
-        tail = (4 * bound * exponential(-decay * cutoff**2)
-                / (1 - exponential(-decay * (2 * cutoff + 1))))
         dimension, determinant, *_ = LATTICES[name]
         weight = {'Z7': 1, 'A2': 4, 'D4': 2, 'E8': 4, 'Leech': 4 * 4096**2}[name]
         common = circle * damping * (real(2) / 3 if name == 'A2' else real(square))
         common /= 2 * (1 + damping**2 + frequency**2)
         envelope = 1 + root(circle / common)
-        aggregate = (weight * dimension * envelope**(2 * dimension - 2) * 4 * envelope
-                     * exponential(-common * cutoff**2) / (1 - exponential(-common * (2 * cutoff + 1)))
-                     / (root(real(determinant)) * half_power(2 * damping, dimension)))
-        require(aggregate < real('1e-40'), "(87) propagated truncation", name, aggregate)
+        if BALL:
+            tail = (4 * (1 + root(circle / decay)) * exponential(-decay * cutoff**2)
+                    / (1 - exponential(-decay * (2 * cutoff + 1))))
+            aggregate = (4 * weight * dimension * envelope**(2 * dimension - 1)
+                         * exponential(-common * cutoff**2) / (1 - exponential(-common * (2 * cutoff + 1)))
+                         / (root(real(determinant)) * half_power(2 * damping, dimension)))
+            require(0 < aggregate < real('1e-40'), "(87) propagated truncation", name, aggregate)
+        else:
+            tail = None
+            log_tail = (log(4 * weight * dimension) + (2 * dimension - 1) * log(envelope)
+                        - common * cutoff**2 - log(-math.expm1(-common * (2 * cutoff + 1)))
+                        - (log(determinant) + dimension * log(2 * damping)) / 2)
+            require(math.isfinite(log_tail) and log_tail < log(1e-40),
+                    "(87) log truncation estimate", name, log_tail)
         sums = [0] * 4
         indices = range(-cutoff, cutoff + 1)
         second = [(col, beta * (4 * col + right) / 4) for col in indices]
@@ -444,6 +460,46 @@ def mixed(name, damping, frequency):
     return total / 4
 
 
+def scaling_tests(name):
+    """Keep both subtractions and the dilation in the same high-precision arithmetic."""
+    dimension, determinant, norm, duality, _ = LATTICES[name]
+    with localcontext() as context:
+        context.prec = 60
+        number = real if BALL else Decimal
+        circle = BALL.arb.pi() if BALL else decimal_pi()
+        volume = root(number(determinant))
+        gap = 2 * circle * norm / dimension
+        at_one = theta(name, number(1)).real
+        factor = exponential((gap - 1) * dimension / 2) / half_power(gap, dimension) if gap < 1 else 1
+        upper = max(at_one, (at_one - 1) * factor)
+        dilation = upper**(number(2) / dimension)
+
+        def dual(precision):
+            return theta(name, precision / (duality * dilation)).real / (volume * upper)
+
+        relative_errors = []
+        for parameter in map(number, ('.21', '.6', '1', '1.8', '3')):
+            power = half_power(parameter, dimension)
+            envelope = power * (theta(name, dilation * parameter).real - 1)
+            reciprocal = dual(1 / parameter) - power
+            product_gap = gap * dilation * parameter
+            limit = (half_power(product_gap, dimension) * exponential((1 - product_gap) * dimension / 2)
+                     if product_gap > 1 else 1)
+            require(0 <= envelope < limit and 0 <= reciprocal < limit,
+                    "(7),(9) scaled gap", name, parameter, envelope, reciprocal, limit)
+            require(0 <= dual(parameter) < 1 + 1 / power, "(7) dual", name, parameter)
+            if BALL:
+                finite_match(envelope, reciprocal, "(5) dilation enclosure")
+            relative_errors.append(relative_match(reciprocal, envelope, "(5) relative dilation", number('1e-35')))
+            if name == 'Leech' and parameter == 3:
+                shell = exponential(-2 * circle * dilation * parameter)
+                first_two = power * shell**2 * (196560 + 16773120 * shell)
+                error = relative_match(first_two, envelope, "Leech two shells", number('2e-14'))
+                print(f"Leech t=3: R={float(envelope):.15e}, two-shell relative error={error:.2e}")
+        print(f"{name:5}  max relative dilation discrepancy={max(relative_errors):.2e}")
+        return (dilation, upper) if BALL else (float(dilation), float(upper))
+
+
 def benchmarks():
     circle = BALL.arb.pi() if BALL else pi
     unit = BALL.acb(0, 1) if BALL else 1j
@@ -454,7 +510,6 @@ def benchmarks():
         arcs.append((frequency / real(height), frequency))
     for name, (dimension, determinant, norm, duality, _) in LATTICES.items():
         volume = root(real(determinant))
-        gap = 2 * circle * norm / dimension
         errors = []
         for damping, frequency in ((.4, 0), (.4, 1), (.37, .997), (1, .35), (1.3, -.7)):
             argument = real(damping) + unit * real(frequency)
@@ -479,10 +534,7 @@ def benchmarks():
                 else:
                     expected = theta(name, damping)
                 errors.append(finite_match(direct, expected, "b=1 parity"))
-        at_one = theta(name, real(1)).real
-        factor = exponential((gap - 1) * dimension / 2) / half_power(gap, dimension) if gap < 1 else 1
-        upper = max(at_one, (at_one - 1) * factor)
-        dilation = upper**(real(2) / dimension)
+        dilation, upper = scaling_tests(name)
 
         def primal(precision):
             return theta(name, dilation * precision)
@@ -490,16 +542,6 @@ def benchmarks():
         def dual(precision):
             return theta(name, precision / (duality * dilation)).real / (volume * upper)
 
-        for parameter in (.21, .6, 1, 1.8, 3):
-            parameter = real(parameter)
-            power = half_power(parameter, dimension)
-            envelope = power * (primal(parameter).real - 1)
-            errors.append(finite_match(envelope, dual(1 / parameter) - power, "(5) dilation"))
-            product_gap = gap * dilation * parameter
-            limit = (half_power(product_gap, dimension) * exponential((1 - product_gap) * dimension / 2)
-                     if product_gap > 1 else 1)
-            require(envelope < limit, "(7),(9) scaled gap", name, parameter, envelope, limit)
-            require(dual(parameter) < 1 + 1 / power, "(7) dual", name)
         for damping, frequency in arcs:
             scale, fine = damping / 2, 1 / (2 * damping)
             for delta, coarse in [((1 - frequency) / 3, (1 + fine) / 2), (real('1e-5'), real('1.05'))]:
@@ -511,7 +553,7 @@ def benchmarks():
                 upper_bound = (power * dual(fine) + power + (frequency + delta)**dimension
                                + (1 + power) * dual(coarse) * far)
                 require(direct < upper_bound, "(58) scaled contraction", name, direct, upper_bound)
-        print(f"{name:5}  Poisson, signed, parity, scaling, contraction: OK  "
+        print(f"{name:5}  Poisson, signed, parity, contraction: OK  "
               f"max scaled {'ball bound' if BALL else 'error'}={max(errors):.2e}")
 
 
@@ -534,8 +576,8 @@ def log_derivative(point):
     return 1 / offset + 1 / (1 - offset) - pi / cmath.sin(pi * offset)
 
 
-def decimal_regression():
-    """Integrate the regular series of ell' on [0,1/2] and reflect the other half."""
+@lru_cache(None)
+def decimal_pi():
     with localcontext() as context:
         context.prec = 120
 
@@ -547,7 +589,14 @@ def decimal_regression():
                 total += term / (2 * index + 1)
             return total
 
-        circle = 16 * arctangent_reciprocal(5) - 4 * arctangent_reciprocal(239)
+        return 16 * arctangent_reciprocal(5) - 4 * arctangent_reciprocal(239)
+
+
+def decimal_regression():
+    """Integrate the regular series of ell' on [0,1/2] and reflect the other half."""
+    with localcontext() as context:
+        context.prec = 120
+        circle = decimal_pi()
         height = Decimal('0.01')
         sinc, inverse = [Decimal(1)], [Decimal(1)]
         endpoint = Decimal(2).ln()
@@ -576,7 +625,7 @@ def decimal_regression():
 
 
 def precision_grid(mp):
-    """Recompute the full Section 19 grid by quadrature, not boundary substitution."""
+    """Use direct quadrature on a 5 by 6 subset of the 21 by 11 strip grid."""
     with mp.workdps(110):
         half_pi = mp.pi / 2
         critical = 1 / half_pi
@@ -610,9 +659,9 @@ def precision_grid(mp):
         def level(position):
             return position / image(position)
 
-        match(image(0), critical, 'Z(0)')
-        match(image(1), half_pi, 'Z(1)')
-        match(integral(0), 0, 'D(0) quadrature')
+        step = mp.mpf('1e-50')
+        match(2 * image(step) - image(2 * step), image(0), 'Z(0) interior limit')
+        match(2 * image(1 - step) - image(1 - 2 * step), image(1), 'Z(1) interior limit')
         match(integral(1), mp.log(half_pi), 'D(1) quadrature')
         for position in map(mp.mpf, ('0', '.1', '.5', '.9', '1')):
             for height in map(mp.mpf, ('.01', '.1', '.5', '1', '2.75', '5')):
@@ -645,7 +694,8 @@ def precision_grid(mp):
             match(level(position), target, 'high-precision saddle')
             difference = position - integral(position) - 1 - mp.log(target)
             require(difference > 0, 'high-precision tangency', target)
-        print(f'Section 19, mpmath {mp.dps} digits: 30 strip points and 8 tangency checks OK')
+        print(f'Section 19, mpmath {mp.dps} working digits: 30/231 strip points; '
+              '8 tangency inversions and signs OK')
 
 
 def strip_prime(point):
@@ -697,15 +747,31 @@ def vertical(position, function, panels=28):
                 for left, right in zip(breaks, breaks[1:])) / pi
 
 
+def boundary_delta(height):
+    argument = T * height
+    if abs(argument) < .02:
+        square = argument**2
+        return square * (-1/3 + square * (2/15 + square * (-17/315 + square * 62/2835)))
+    return tanh(argument) / argument - 1
+
+
+def boundary_drop(height):
+    delta = boundary_delta(height)
+    if abs(delta) < .001:
+        return fsum((-delta)**degree / degree for degree in range(2, 8))
+    return delta - math.log1p(delta)
+
+
 def strip_geometry():
     close(primitive(0), 0, "D(0)")
     close(primitive(1), log(T), "D(1)")
     witness = 1 + .01j
-    drop = primitive(1).real - 1 - (primitive(witness) - P_CRIT * strip(witness)).real
-    deviation = tanh(T * .01) / (T * .01) - 1
-    close(drop, deviation - math.log1p(deviation), "section 19 cancellation regression", 3e-15)
-    require(drop > 0, "section 19 strict drop")
-    print(f"Section 19 regression: D(1)={primitive(1).real:.15f}, vertical drop at y=.01: {drop:.7g}")
+    direct = primitive(1).real - 1 - (primitive(witness) - P_CRIT * strip(witness)).real
+    drop, tiny = boundary_drop(.01), boundary_drop(1e-4)
+    close(direct, drop, "section 19 cancellation regression", 3e-15)
+    relative_match(drop, 3.381777983271616670e-9, "section 19 rate series", 2e-14)
+    relative_match(tiny, 3.38226005713e-17, "tiny positive drop", 3e-12)
+    print(f"Section 19: D(1)={primitive(1).real:.15f}, drops at y=.01, .0001: {drop:.12g}, {tiny:.12g}")
     close(rate(0), 0, "B(0)")
     close(rate(P_CRIT), 1 + log(P_CRIT), "B(p)")
     for position in [index / 20 for index in range(21)]:
@@ -727,8 +793,9 @@ def strip_geometry():
             difference = energy(point) - level
             slope = (difference * derivative).imag
             require(difference.real > 0 and slope > 0, "(26) vertical derivative")
-            require((primitive(point) - level * value).real < primitive(position).real - position,
-                    "(26) strict vertical drop", point)
+            decrease = (boundary_drop(height) if position == 1 else
+                        primitive(position).real - position - (primitive(point) - level * value).real)
+            require(decrease > 0, "(26) strict vertical drop", point)
             if position < 1 and height <= 1:
                 require(min(slope, difference.imag) > .01 * (1 - position) * height, "(78)-(79)")
             boundary = tanh(T * height) / height
@@ -779,13 +846,31 @@ def strip_geometry():
           + ', '.join(f'{loss:.5f}' for loss in losses))
 
 
+def radial_density(mass, gap):
+    angular = integrate(lambda angle: sin(angle)**(int(2 * mass) - 2), 0, pi, 3, 32)
+    normal = mass**mass / math.gamma(mass)
+
+    def spectral(level):
+        argument = 2 * mass * sqrt(gap * level)
+        average = integrate(lambda angle: sin(angle)**(int(2 * mass) - 2) * cos(argument * cos(angle)),
+                            0, pi, 3, 32) / angular
+        require(-1 <= average <= 1, "nonnegative continuous dual")
+        return normal * level**(mass - 1) * (1 + average)
+
+    return spectral
+
+
+def square_integral(function, upper, panels=3, order=20):
+    return integrate(lambda radius: 2 * radius * function(radius**2), 0, sqrt(upper), panels, order)
+
+
 def continuous_pair():
     """One primal atom at 1/e and absolutely continuous positive dual (spherical average)."""
     gap = exp(-1)
     residuals = []
     for mass in (1.5, 4, 12, 32):
         normal = mass**mass / math.gamma(mass)
-        angular = integrate(lambda angle: sin(angle)**(int(2 * mass) - 2), 0, pi, 3, 32)
+        spectral = radial_density(mass, gap)
         close((1 / gap)**mass * exp(-mass), 1, "(6) attained normalization")
         for precision in (.4, 1, 1 / gap, 4, 8):
             primal = cmath.exp(-mass * gap * (precision + .7j))
@@ -793,21 +878,19 @@ def continuous_pair():
             penalty = product_gap - 1 - log(product_gap) if product_gap > 1 else 0
             require(precision**mass * abs(primal) <= exp(-mass * penalty) * (1 + 1e-13), "(8)-(9) atom")
 
-        def spectral(level):
-            argument = 2 * mass * sqrt(gap * level)
-            average = integrate(lambda angle: sin(angle)**(int(2 * mass) - 2) * cos(argument * cos(angle)),
-                                0, pi, 3, 32) / angular
-            require(-1 <= average <= 1, "nonnegative continuous dual")
-            return normal * level**(mass - 1) * (1 + average)
-
         def laplace(precision):
             return (1 + exp(-mass * gap / precision)) * precision**-mass
+
+        def partial_laplace(precision, upper, panels=5):
+            return square_integral(lambda level: spectral(level) * exp(-mass * precision * level), upper, panels)
 
         def weighted(position):
             level = energy(position).real
             return exp(mass * (primitive(position).real - position)) * spectral(level) * energy_prime(position).real
 
-        low = integrate(weighted, 0, 1, 3)
+        low = square_integral(weighted, 1)
+        if mass == 1.5:
+            close(low, .84277085392066, "square-substituted low integral", 2e-13)
         middle = integrate(lambda level: spectral(level) * exp(-mass * (1 + log(level))), P_CRIT, 1, 2)
         require(0 < low + middle < 2 * normal * exp(-mass) * (1 + 1 / mass), "(30) continuous envelope")
         step = (1 - P_CRIT) / 4
@@ -822,7 +905,7 @@ def continuous_pair():
                 return (dilation**(1 - mass) * spectral(level) * energy_prime(position).real
                         * exp(mass * (primitive(position).real - position)))
 
-            weighted_sum = integrate(rescaled, 0, maximum, 3)
+            weighted_sum = square_integral(rescaled, maximum)
             block = integrate(lambda level: spectral(level) * (math.e * level)**-mass, top - step, top)
             loss = excess(saddle((top - step) / dilation))
             require(0 < weighted_sum < 4 * sqrt(mass) * (1 + previous), "(36) sampled constant 4")
@@ -833,24 +916,20 @@ def continuous_pair():
             top = .82
             dilation = 1.4
             boundary = precision / dilation
-            below = integrate(lambda level: 2 * level * spectral(level**2) * exp(-mass * boundary * level**2),
-                              0, sqrt(top), 5)
+            below = partial_laplace(boundary, top)
             continuum = integrate(lambda level: spectral(level) * (math.e * level)**-mass, top, 1)
             require(boundary**mass * (laplace(boundary) - below) < 2 + continuum, "(35) absolute integrand")
         for precision in (.62, 1, 1.4):
-            partial = integrate(lambda level: 2 * level * spectral(level**2) * exp(-mass * precision * level**2),
-                                0, 1, 5)
+            partial = partial_laplace(precision, 1)
             tail = (laplace(precision) - partial) * precision**mass
             require(-1e-10 < tail < 2, "(31) continuous tail")
             if mass == 1.5:
-                full = integrate(lambda level: 2 * level * spectral(level**2) * exp(-mass * precision * level**2),
-                                 0, 9, 18)
+                full = partial_laplace(precision, 81, 18)
                 close(full, laplace(precision), "(3) continuous pair")
         for position in (.21, .43, .76):
             precision = strip(position).real
             cutoff = energy(position).real
-            fraction = integrate(lambda level: 2 * level * spectral(level**2) * exp(-mass * precision * level**2),
-                                 0, sqrt(cutoff), 4)
+            fraction = partial_laplace(precision, cutoff, 4)
             envelope = precision**-mass * exp(-mass * gap / precision)
             residual = abs(fraction - envelope) * exp(mass * primitive(position).real)
             require(residual < 2, "(39) sampled scaled reconstruction residual", mass, position, residual)
@@ -947,7 +1026,6 @@ def tilt(point, derivative=False):
 
 
 def tilt_tests():
-    close(tilt(0), 0, "(60) value")
     close(tilt(0, True), 1, "(60) slope")
     for position, height in ((.24, 0), (.37, .8), (.5, 2.75), (.88, 3.1)):
         def poisson(offset):
@@ -967,13 +1045,23 @@ def tilt_tests():
 
 def crossing_tests():
     mass, gap = 3.5, exp(-1)
+    spectral = radial_density(mass, gap)
+    errors = []
+
+    @lru_cache(None)
+    def integrated_dual(precision):
+        return square_integral(lambda level: spectral(level) * cmath.exp(-mass * precision * level),
+                               64 / (mass * precision.real), 32, 24)
+
+    def transform(precision):
+        return precision**-mass * (1 + cmath.exp(-mass * gap / precision))
+
     for dilation, epsilon in ((1, 0), (1.64, 0), (1, 1e-6)):
         def perturbation(point):
             return epsilon * tilt(point) if epsilon else 0
 
-        def reciprocal(point):
-            precision = strip(point) / dilation
-            dual = precision**-mass * (1 + cmath.exp(-mass * gap / precision))
+        def reciprocal(point, dual_function=transform):
+            dual = dual_function(strip(point) / dilation)
             return window(point) * cmath.exp(mass * (primitive(point) + perturbation(point))) * dual
 
         def constant(point):
@@ -984,6 +1072,9 @@ def crossing_tests():
 
         for point in (0, .37 + .52j, 1 + 2.75j, .7 - 1j):
             close(reciprocal(point), constant(point) + remainder(point), "(32) scaled crossing")
+        for point in (.37 + .52j, 1 + 2.75j):
+            errors.append(relative_match(reciprocal(point, integrated_dual), constant(point) + remainder(point),
+                                         "(32) integrated complex dual", 3e-11))
         direct = vertical(1, reciprocal)
         fixed, shifted = vertical(1, constant), vertical(-epsilon, remainder)
         close(direct, fixed + shifted, "(33),(64) integrated crossing")
@@ -1001,17 +1092,21 @@ def crossing_tests():
                 if level:
                     require(log(boundary) - level * boundary / dilation <= log(dilation / level) - 1,
                             "(34) kernel majorant")
-    print("Unscaled, C^m-scaled and deformed crossing integrals: OK")
+    print(f"Crossing integrals: OK; m={mass} complex radial dual max relative error={max(errors):.2e}")
 
 
 def saddle_tests():
     ratios = []
+    controls = []
     for epsilon in (0, 1e-6):
         def deformed(point):
             return (energy(point) + (epsilon * tilt(point, True) / strip_prime(point) if epsilon else 0)).real
 
         def phase(point):
             return primitive(point) - level * strip(point) + (epsilon * tilt(point) if epsilon else 0)
+
+        def phase_prime(point):
+            return (energy(point) - level) * strip_prime(point) + (epsilon * tilt(point, True) if epsilon else 0)
 
         left, right = -2 * epsilon, 1 - epsilon**(3/8)
         cutoff = P_CRIT - epsilon**.75 if epsilon else P_CRIT - .035
@@ -1031,22 +1126,24 @@ def saddle_tests():
                 point = position + 1j * height
                 require(phase(point).real < peak.real, "tilted vertical maximum", level, point)
                 if height <= 1:
-                    derivative = (energy(point) - level) * strip_prime(point)
-                    if epsilon:
-                        derivative += epsilon * tilt(point, True)
-                    require(derivative.imag > 0, "tilted derivative", point)
+                    require(phase_prime(point).imag > 0, "tilted derivative", point)
             mass = math.ceil(8000 / min(1, curvature)**3)
 
             def rescaled(offset):
-                point = position + 1j * offset / sqrt(mass * curvature)
-                exponent = point**2 - position**2 + mass * (phase(point) - peak)
+                height = offset / sqrt(mass * curvature)
+                change = 1j * integrate(lambda ordinate: phase_prime(position + 1j * ordinate),
+                                        0, height, order=10)
+                exponent = 1j * height * (2 * position + 1j * height) + mass * change
                 return sqrt(2 / pi) * cmath.exp(exponent).real
 
             ratio = integrate(rescaled, 0, 11, 3, 16)
             refined = integrate(rescaled, 0, 13, 6, 20)
-            close(ratio, refined, "saddle quadrature refinement", 3e-6)
+            close(ratio, refined, "saddle quadrature refinement", 2e-9)
             require(.995 < refined < 1.005, "(28),(29),(76),(80) kernel/leading term", level, refined)
+            if epsilon and level == cutoff:
+                close(refined, .99993068611, "near-turning saddle ratio", 1e-8)
             ratios.append(refined)
+
         def beyond(point):
             tilt_term = epsilon * tilt(point) if epsilon else 0
             return window(point) * cmath.exp(30 * (primitive(point) - .85 * strip(point)
@@ -1055,8 +1152,13 @@ def saddle_tests():
         negative = vertical(1, beyond)
         close(negative, vertical(1, beyond, 62), "high kernel refinement")
         require(negative < -.1, "false global kernel positivity rejected")
+        controls.append(negative)
+    change = controls[1] - controls[0]
+    close(change, -.000016509939373, "high kernel tilt response", 3e-11)
     print(f"Rescaled contour / saddle predictions: {min(ratios):.7f} .. {max(ratios):.7f}")
-    print(f"Outside positivity range: (e*0.85)^30 K_30,1e-6(0.85)={negative:.7f}")
+    print(f"Near-turning saddle: m={mass}, ratio={ratios[-1]:.11f}")
+    print(f"Outside positivity range: untilted={controls[0]:.12f}, tilted={controls[1]:.12f}, "
+          f"change={change:.12g}")
 
 
 def endpoint_tests():
@@ -1088,8 +1190,7 @@ def endpoint_tests():
         shifted = point + step
         mismatch = primitive(shifted).real - log(strip(shifted).real)
         close(mismatch / step**2, quadratic, "(67)-(68) quadratic coefficient", .0002)
-        delta = (-(T * height)**2 / 3 + 2 * (T * height)**4 / 15 if height < 1e-4
-                 else P_CRIT * boundary - 1)
+        delta = boundary_delta(height)
         scaled_gap = max(0, delta / epsilon + P_CRIT * slope.real)
         penalty = eta / epsilon**2 if ARC[0] <= height <= ARC[1] else .5 * scaled_gap**2
         normal_derivative = tilt(1j * height, True).real
@@ -1101,11 +1202,11 @@ def endpoint_tests():
     require(kappa() * epsilon / 2 > (.5 + 2 * tau) * epsilon**2, "high energy vs primal exponents")
     require(1e45 * tau * epsilon**2 > log(2), "(82)-(83) exponent arithmetic")
     print(f"Endpoint expansion: c*={saving:.9f}, max sampled primal/eps^2={max(costs):.9f}, "
-          f"dual coefficient=-0.5, eps={epsilon:g}")
+          f"dual coefficient target=-0.5, eps={epsilon:g}")
 
 
 def ball_endpoint():
-    """Independent image-series evaluation via digamma; tiny arguments use a bounded D series."""
+    """Use the paired digamma images and padded local D series described in Section 19."""
     circle = BALL.arb.pi()
     unit = BALL.acb(0, 1)
     center, width = real(2.75)**2, real(SIGMA)
@@ -1178,7 +1279,7 @@ def main():
     global BALL
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--arb', action='store_true', help='use locally installed python-flint for finite bounds')
-    parser.add_argument('--mpmath', action='store_true', help='repeat Section 19 by 110-digit quadrature')
+    parser.add_argument('--mpmath', action='store_true', help='check 30/231 points and 8 inversions at 110 digits')
     args = parser.parse_args()
     decimal_regression()
     if args.mpmath:

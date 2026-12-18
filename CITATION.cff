@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Local review copy only. The preferred citation describes the unpublished manuscript; independent verification is pending."
+message: "Please cite the preferred preprint reference when using the manuscript or its verification code."
 title: "Sphere packing and a strict asymptotic bound for the Hermite constant"
-version: "v1.0.0"
+version: "1.1.0"
 type: software
 authors:
   - family-names: Peng
@@ -22,7 +22,8 @@ keywords:
   - Hermite constant
   - Poisson summation
 preferred-citation:
-  type: unpublished
+  type: article
+  status: preprint
   title: "Sphere packing and a strict asymptotic bound for the Hermite constant"
   authors:
     - family-names: Peng
@@ -31,5 +32,5 @@ preferred-citation:
       given-names: Peiwei
   year: 2026
   month: 12
-  version: "v1.0.0"
-  notes: "Unpublished local preprint dated December 19, 2026. Second independent verification pending."
+  version: "1.1.0"
+  notes: "Preprint dated December 19, 2026. DOI 10.5281/zenodo.25393914 identifies the preceding deposit, not this revision. Corresponding author: Qian Peng."

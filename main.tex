@@ -7,13 +7,13 @@
 \hypersetup{
   pdftitle={Sphere packing and a strict asymptotic bound for the Hermite constant},
   pdfauthor={Qian Peng and Peiwei Wu},
-  pdfsubject={Local preprint v1.0.0; independent verification pending},
+  pdfsubject={One-sided gaps for positive measures and a strict lattice bound},
   pdfkeywords={sphere packing, Hermite constant, linear programming, Poisson summation}}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\scshape Sphere packing and the Hermite constant}
 \fancyhead[R]{\small Q. Peng and P. Wu}
-\fancyfoot[L]{\footnotesize\color{ink}Preprint \enspace v1.0.0}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint}
 \fancyfoot[R]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\Re}{\operatorname{Re}}
@@ -43,7 +43,8 @@
 \begin{document}
 \maketitle
 \begin{center}
-\small\color{ink}Local preprint \enspace v1.0.0 \enspace $\cdot$ \enspace Independent verification pending
+\small\color{ink}Revision of the preprint archived at
+\href{https://doi.org/10.5281/zenodo.25393914}{doi:10.5281/zenodo.25393914}
 \end{center}
 \begin{abstract}
 Let $f(z)$ and $z^{-n/2}(1+f(1/z))$ be Laplace transforms of positive
@@ -91,15 +92,16 @@ $\limsup n^{-1}\log_2\Delta_n\le-\alpha$. The comparison concerns this
 classical exponent, not priority or a claim about a current record.
 
 \paragraph{Context.}
-The rate $\alpha$ was proposed for linear programming in
-\cite[Conjectures 3.1--3.2]{AJ}. A separate report
-\cite[Chapter 1, Theorem 1.1]{Ten} states a two-sided rate for the Schwartz
-linear program, in particular the upper direction of \eqref{thm:ce}.
-Here we give a proof of the upper direction by
-positive measures and separation, using neither direction of that result.
-We prove no matching linear programming lower bound, no equality in
-\eqref{thm:ce}, and no separation from the actual optimal Cohn--Elkies bound.
-Our strict comparison in \eqref{thm:lattice} is to the number $1/\pi^2$.
+The rate $\alpha$ was proposed in \cite[Conjectures 3.1--3.2]{AJ}.
+For Schwartz tests, \cite[Chapter~1, Theorem~1.1]{Ten} states the two-sided
+rate $\lim_{n\to\infty}\mathrm{LP}_n^{1/n}=\sqrt{e/(2\pi)}$. Its upper
+direction implies \eqref{thm:ce} since Section~\ref{sec:ce} admits all such
+tests. The report uses saddles to control signs of radial auxiliary functions
+constructed by Mellin inversion \cite[Chapter~1, Section~4]{Ten}. We instead
+apply saddle estimates to a kernel integrated against a positive measure.
+We use neither direction of that result and prove no matching lower bound or
+separation from the optimal Cohn--Elkies bound. The strict comparison in
+\eqref{thm:lattice} is to $1/\pi^2$.
 
 For $L^*=\{w:\langle w,L\rangle\subset\Z\}$ the Berg\'e--Martinet product is
 \[
@@ -110,14 +112,13 @@ A bound on this geometric mean would not bound its first factor. We do not
 balance the two minima or invoke any result from our companion paper \cite{BM}.
 
 \paragraph{Proof strategy.}
-We normalize the whole primal theta sum minus its constant term, rather than a
-single length. The resulting inequalities control a contour integral, but its
-kernel has a useful sign only below a turning point. In Sections~3--5 we move
-successive portions of the dual measure into that range by scaling. Section~6
-then recovers the normalized primal sum from a moving interval of dual energies.
-This forces a gap bound in Section~7. Section~8 treats packings directly, and
-Section~9 proves the stronger assertion about the infimum over auxiliary
-functions. The latter does not follow from a bound on actual packings alone.
+We normalize the nonconstant primal sum, not a single length. In Sections~3--5
+successive dilations move portions of the dual measure below the turning point
+where the kernel has a useful sign. Recovering the primal sum from a moving
+interval of dual energies gives the one-sided gap bound in Sections~6--7.
+Section~8 treats packings directly. Section~9 uses closed-cone separation to
+bound the infimum over finite real Gaussian sums, a conclusion that does not
+follow from a packing bound alone.
 
 For a lattice sequence approaching the resulting endpoint, the dual atom at
 zero cannot be exponentially small. Sections~10--16 use a second constraint,
@@ -1263,13 +1264,21 @@ per coordinate pair at most
 Use the smallest applicable $c$ and $U_0=(1+\sqrt{\pi/c})^2$. Telescoping the
 product gives $nU_0^{n-1}E_K$, to be multiplied by the total absolute coset
 weight (at most $4\cdot4096^2$ for the code calculation) and by
-$d^{-1}(2a)^{-m}$. This controls truncation, not ordinary roundoff.
+$d^{-1}(2a)^{-m}$. The default calculation compares the logarithm of this
+estimate with $\log(10^{-40})$ to avoid underflow. The optional ball calculation
+includes the tails in its enclosures. Truncation estimates alone do not
+control roundoff.
 
 For the finite contraction tests the script uses an \emph{upper bound} on $M$.
 For $t\le1$ use $G(1)=\Theta_L(1)$; for $t\ge1$ maximize
 $t^me^{-mq(t-1)}f(1)$ at $\max(1,1/q)$. Dilation using the larger bound gives
 $M_{\rm scaled}\le1$, enough for \eqref{eq:contract} but not for the
-contradiction in Section~7.
+contradiction in Section~7. Both differences defining $R$ in \eqref{eq:R}
+can lose digits. We use 60 decimal working digits by default for these real
+tests, check both sides for nonnegativity and the gap bound, and report their
+relative discrepancy separately. For the scaled Leech lattice at $t=3$,
+$R(t)\simeq6.680094792447313\times10^{-7}$; the first two nonconstant shells
+alone agree to relative error below $2\times10^{-14}$.
 
 \section{Stable evaluation of the strip primitive}
 The derivative in \eqref{eq:primitive} is regular at both endpoints. Evaluating
@@ -1297,27 +1306,73 @@ $D(1)=\log(\pi/2)$ and the exact positive drop from \eqref{eq:edges}:
 \[
  (\log T-1)-(\log A(y)-pA(y))=I(A(y)/T)=3.3817779832716\ldots\times10^{-9}.
 \]
-The drop is of order $y^4$, consistent with the degeneracy at $p$.
+For small $y$ set $\delta=A(y)/T-1=-(Ty)^2/3+O(y^4)$ using the series
+for $\tanh(Ty)/(Ty)$. Summing $I(1+\delta)=\sum_{k\ge2}(-\delta)^k/k$
+avoids subtracting nearly equal phases. The leading term is $T^4y^4/18$;
+at $y=10^{-4}$ the drop is about $3.38226\times10^{-17}$. At a real saddle
+$s$ the rescaled quadrature likewise computes
+\[
+ F_{\eps,x}(s+iy)-F_{\eps,x}(s)=i\int_0^y
+ \bigl((P-x)Z'+\eps\psi'\bigr)(s+it)\dd t
+\]
+before multiplying by $m$, which exceeds four billion in the last sample.
+
+\paragraph{Ball evaluation of the tilt.}
+For the rational datum of Section~12 put $h=1+g$. At each upper half-plane
+pole $t_j$ write the principal part of $h$ as
+$S_j/(t-t_j)+B_j/(t-t_j)^2$, including $t_j=i$ with $iS_j=1/2$, $B_j=0$.
+Set $l_j=(w-it_j)/2$, $r_j=(2-w-it_j)/2$. With $\Psi=\Gamma'/\Gamma$,
+the image sum used for the endpoint samples is
+\[
+ \frac{\psi(w)}{\kappa}=-1+\sum_j\left\{
+ iS_j\bigl[\Psi(r_j)-\Psi(l_j)\bigr]
+ -\frac{B_j}{2}\bigl[\Psi'(l_j)-\Psi'(r_j)\bigr]\right\}.
+\]
+Indeed the analytic Poisson integral for $h$ has kernel
+$\tfrac12\cot(T(w-it))$. Pairing its partial fractions by evenness of $h$
+gives $\pi^{-1}[(2k+w-it)^{-1}-(2k+2-w-it)^{-1}]$ for $k\ge0$.
+Closing above for $0<\Re w<1$ and summing the residues gives the formula;
+the constant datum contributes $-1$. Differentiate to normalize at zero.
+This changes the summation method, not the rational principal parts.
+
+For $r=|w|<10^{-8}$ the ball calculation of $D(w)$ retains powers $2$ through
+$8$ of $\sum_{k\ge2}w^k/k$ and terms $j=1,2,3$ of
+$-\sum_{j\ge1}c_j w^{2j+1}/(2j+1)$. On $|z|=1/2$,
+$|\sin\pi z|^2=\sin^2(\pi\Re z)+\sinh^2(\pi\Im z)\ge4|z|^2$.
+Thus Cauchy's estimate gives $|c_j|\le(\pi/2)4^j$. The omitted terms have
+total modulus at most
+\[
+ \frac{r^9}{9(1-r)}+\frac{\pi r(4r^2)^4}{18(1-4r^2)}<10^{-69},
+\]
+so padding each component by $10^{-65}$ suffices.
 
 \paragraph{Reproduction and limits.}
-Run \texttt{python3 verify.py} for the 120-digit decimal regression, exact
-finite enumerations and floating-point diagnostics. The optional flags
-\texttt{--mpmath} and \texttt{--arb} add, respectively, direct 110-digit
-quadrature for the strip grid and 300-bit ball checks for selected constants,
-finite sums and endpoint samples. Narrow residual balls containing zero check
-consistency; the algebra proves the identities. Neither quadrature nor a finite
-grid proves a uniform estimate.
+Run \texttt{python3 verify.py} for the decimal regression at 120 working
+digits, exact enumerations and finite diagnostics. With \texttt{--mpmath},
+direct quadrature at 110 working digits covers a $5\times6$ subset of the
+$21\times11$ strip grid. Eight additional tests at $p-x=10^{-2},\ldots,10^{-9}$
+check inversion of $P$ and the sign of $E(x)$, not the uniform asymptotic.
+With \texttt{--arb}, 300-bit balls check selected constants, finite lattice
+sums and endpoint samples. Working precision does not certify output accuracy;
+residual balls containing zero test consistency, not equality.
 
 For example, the script tests a continuous dual with no gap by taking
 $f(z)=e^{-mz/e}$ and pushing $(1+\cos(2\pi\langle v,w\rangle))\dd w$ forward
 under $w\mapsto\pi|w|^2/m$, where $\pi|v|^2=m/e$. Equation~\eqref{eq:gauss}
-gives \eqref{eq:cross} and $R(e)=1=\sup R$. Separate residue checks include
-an atom at the moving cutoff. As a negative control, for $\sigma=0.1$ the
-quadrature gives $(0.85e)^{30}K_{30,10^{-6}}(0.85)\simeq-0.14429$, outside
-the required positivity range. This deformation resolves the change in the
-integral; it is not claimed to satisfy \eqref{eq:strictcost}. The much smaller
-deformation $10^{-20}$ is used to sample the quadratic cost, not to specify a
-Hermite saving. None of these finite tests replaces independent proof review.
+gives \eqref{eq:cross} and $R(e)=1=\sup R$. At $m=7/2$ we also integrate the
+angular average and radial density directly at complex arguments $Z(w)/C$,
+rather than defining the dual by crossing. The substitution $s=u^2$ in the
+low integral removes a square-root endpoint for $m=3/2$. Separate residue
+checks include an atom at the moving cutoff.
+
+For a negative control outside the required sign range, fix $\sigma=0.1$.
+Increasing $\eps$ from zero to $10^{-6}$ changes $(0.85e)^{30}K_{30,\eps}(0.85)$
+from $-0.1442738760$ to $-0.1442903860$. We test the change as well as the
+sign; this deformation is
+not claimed to satisfy \eqref{eq:strictcost}. At $\eps=10^{-20}$ the default
+test samples an expansion with dual target $-1/2$; the ball test brackets the
+zero saddle and evaluates eight primal samples. Neither determines a uniform
+saving for the Hermite constant.
 
 \paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
@@ -1345,10 +1400,14 @@ Probl. Peredachi Inf. \textbf{14} (1978), no.~1, 3--25;
 English translation, Problems Inform. Transmission \textbf{14} (1978), 1--17.
 
 \bibitem{Ten}
+Corporate author: \href{https://ror.org/05wx9n238}{ROR 05wx9n238},
 \emph{Ten Advances in Mathematics and Theoretical Computer Science},
-research report, revision of August~6, 2026, Chapter~1,
+research report (not a journal publication), revision of August~6, 2026,
+Chapter~1, PDF pp.~5--30,
 ``Exponential Growth Rate of the Cohn--Elkies Sphere Packing Linear Program,''
-Theorem~1.1.
+Theorem~1.1 and Section~4.
+\href{https://github.com/iiis-lean/ten-proofs-corpora/blob/32d3dcc05a7d9fa7e65debe2d5541ac3a80b6eba/corpora/01-cohn-elkies/README.md}{Source PDF locator and revision checksum}
+(pinned provenance entry for Chapter~1).
 
 \bibitem{BM}
 P.~Wu and Q.~Peng, \emph{A two-point Gaussian bound for the Berg\'e--Martinet

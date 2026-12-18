@@ -1,10 +1,11 @@
 {
   "title": "Sphere packing and a strict asymptotic bound for the Hermite constant",
-  "version": "v1.0.0",
+  "version": "1.1.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-19",
-  "access_right": "closed",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "language": "eng",
   "creators": [
     {
@@ -26,10 +27,15 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25393914",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "10.5281/zenodo.25391236",
       "relation": "cites",
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Local metadata draft only. Awaiting second independent verification. Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). The related DOI identifies a companion work, not this manuscript."
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). This revision clarifies the prior result and strengthens the finite diagnostics without changing the theorem statements. The previous deposit and the cited companion preprint have distinct identifiers."
 }
