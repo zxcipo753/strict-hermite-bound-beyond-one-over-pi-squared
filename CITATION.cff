@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Local review copy only. The preferred citation describes the unpublished manuscript; independent verification is pending."
+title: "Sphere packing and a strict asymptotic bound for the Hermite constant"
+version: "v1.0.0"
+type: software
+authors:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+abstract: "Verification code accompanying the preprint on a one-sided gap estimate for sphere packing and a lattice-specific strict asymptotic bound for the ordinary Hermite constant."
+keywords:
+  - sphere packing
+  - Cohn–Elkies bound
+  - Hermite constant
+  - Poisson summation
+preferred-citation:
+  type: unpublished
+  title: "Sphere packing and a strict asymptotic bound for the Hermite constant"
+  authors:
+    - family-names: Peng
+      given-names: Qian
+    - family-names: Wu
+      given-names: Peiwei
+  year: 2026
+  month: 12
+  version: "v1.0.0"
+  notes: "Unpublished local preprint dated December 19, 2026. Second independent verification pending."

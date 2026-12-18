@@ -1,0 +1,35 @@
+{
+  "title": "Sphere packing and a strict asymptotic bound for the Hermite constant",
+  "version": "v1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-19",
+  "access_right": "closed",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "A one-sided gap estimate for positive Laplace-transform pairs and a closed-cone separation argument give limsup (Δ_n^CE)^(2/n) ≤ e/(2π). The resulting unrestricted sphere-packing exponent 0.604400544291677… strictly improves the classical 1978 Kabatyanskii–Levenshtein exponent. A separate lattice two-point estimate yields limsup γ_n/n &lt; 1/π² for the ordinary Hermite constant. No numerical lattice saving, strict unrestricted endpoint or separation from the optimal Cohn–Elkies bound is claimed.",
+  "keywords": [
+    "sphere packing",
+    "Cohn–Elkies bound",
+    "Hermite constant",
+    "geometry of numbers",
+    "Poisson summation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25391236",
+      "relation": "cites",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Local metadata draft only. Awaiting second independent verification. Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). The related DOI identifies a companion work, not this manuscript."
+}

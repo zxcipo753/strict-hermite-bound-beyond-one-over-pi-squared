@@ -1,0 +1,1358 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{25,63,92}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Sphere packing and a strict asymptotic bound for the Hermite constant},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Local preprint v1.0.0; independent verification pending},
+  pdfkeywords={sphere packing, Hermite constant, linear programming, Poisson summation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Sphere packing and the Hermite constant}
+\fancyhead[R]{\small Q. Peng and P. Wu}
+\fancyfoot[L]{\footnotesize\color{ink}Preprint \enspace v1.0.0}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\arc}{\mathcal I}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\strip}{\mathcal S}
+\newcommand{\intline}[1]{\frac{1}{2\pi i}\int_{(#1)}}
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=7000
+\widowpenalty=7000
+\title{Sphere packing and a strict asymptotic bound\\for the Hermite constant}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small\color{ink}Local preprint \enspace v1.0.0 \enspace $\cdot$ \enspace Independent verification pending
+\end{center}
+\begin{abstract}
+Let $f(z)$ and $z^{-n/2}(1+f(1/z))$ be Laplace transforms of positive
+measures. After normalization we bound the gap in the support of the first
+measure without assuming a gap for the second. A contour integral controls
+the mass of the second measure by descending
+through energy intervals; the loss on an interval of width $h$ is of order
+$h^{3/2}$ in the exponential rate. Separation of a closed cone then gives the
+Cohn--Elkies upper rate $\tfrac12\log_2(2\pi/e)$ for sphere packing. For
+lattices, partial Poisson summation in a squared theta series yields an
+additional estimate on a boundary arc. A deformation of the contour propagates
+this estimate to the dual atom at zero and proves
+$\limsup_{n\to\infty}\gamma_n/n<1/\pi^2$ for the ordinary Hermite constant.
+The strict saving is not quantified.
+\end{abstract}
+
+\section*{Results and scope}
+Let $\Delta_n$ be the supremum of upper densities of packings of congruent balls
+in $\R^n$, and $\Delta_n^{\CE}$ the infimum of the Cohn--Elkies density bounds
+defined in Section~\ref{sec:ce}. For a full-rank lattice $L$ write $d=\covol(L)$
+for the volume of a fundamental cell, not the Gram determinant $d^2$. Put
+\[
+  \lambda_1(L)=\min_{0\ne v\in L}|v|,\qquad
+  \gamma_n=\sup_{L\subset\R^n}\frac{\lambda_1(L)^2}{d^{2/n}},\qquad
+  \alpha=\tfrac12\log_2(2\pi/e)=0.604400544291677\ldots .
+\]
+
+\begin{mainthm}
+For the linear programming bound and for unrestricted packings, respectively,
+\begin{align}
+  \limsup_{n\to\infty}(\Delta_n^{\CE})^{2/n}&\le \frac{e}{2\pi},\tag{A}\label{thm:ce}\\
+  \Delta_n&\le 2^{-(\alpha+o(1))n}.\tag{B}\label{thm:packing}
+\end{align}
+For the ordinary Hermite constant one has the strict inequality
+\begin{equation}\tag{C}\label{thm:lattice}
+  \limsup_{n\to\infty}\frac{\gamma_n}{n}<\frac{1}{\pi^2}.
+\end{equation}
+\end{mainthm}
+
+The 1978 bound of Kabatyanskii and Levenshtein gives the exponent
+$0.599055766860310\ldots$ \cite{CZ,KL}. Equation~\eqref{thm:packing} strictly
+improves that exponent.
+The inequality at $\alpha$ itself is non-strict: the assertion is
+$\limsup n^{-1}\log_2\Delta_n\le-\alpha$. The comparison concerns this
+classical exponent, not priority or a claim about a current record.
+
+\paragraph{Context.}
+The rate $\alpha$ was proposed for linear programming in
+\cite[Conjectures 3.1--3.2]{AJ}. A separate report
+\cite[Chapter 1, Theorem 1.1]{Ten} states a two-sided rate for the Schwartz
+linear program, in particular the upper direction of \eqref{thm:ce}.
+Here we give a proof of the upper direction by
+positive measures and separation, using neither direction of that result.
+We prove no matching linear programming lower bound, no equality in
+\eqref{thm:ce}, and no separation from the actual optimal Cohn--Elkies bound.
+Our strict comparison in \eqref{thm:lattice} is to the number $1/\pi^2$.
+
+For $L^*=\{w:\langle w,L\rangle\subset\Z\}$ the Berg\'e--Martinet product is
+\[
+ \lambda_1(L)\lambda_1(L^*)=
+ \sqrt{\frac{\lambda_1(L)^2}{d^{2/n}}\,\frac{\lambda_1(L^*)^2}{(1/d)^{2/n}}}.
+\]
+A bound on this geometric mean would not bound its first factor. We do not
+balance the two minima or invoke any result from our companion paper \cite{BM}.
+
+\paragraph{Proof strategy.}
+We normalize the whole primal theta sum minus its constant term, rather than a
+single length. The resulting inequalities control a contour integral, but its
+kernel has a useful sign only below a turning point. In Sections~3--5 we move
+successive portions of the dual measure into that range by scaling. Section~6
+then recovers the normalized primal sum from a moving interval of dual energies.
+This forces a gap bound in Section~7. Section~8 treats packings directly, and
+Section~9 proves the stronger assertion about the infimum over auxiliary
+functions. The latter does not follow from a bound on actual packings alone.
+
+For a lattice sequence approaching the resulting endpoint, the dual atom at
+zero cannot be exponentially small. Sections~10--16 use a second constraint,
+involving pairs of lattice vectors, to contradict this fact. The two sides of
+the final integral have the same quadratic cost at zero; a strictly positive
+additional cost on the primal side decides the comparison. Sections~17--19
+describe finite checks, none of which is a premise of the theorem.
+
+\part{A one-sided gap and sphere packing}
+\section{Positive measures and the crossing relation}
+Throughout, $m=n/2$, $T=\pi/2$, $p=1/T=2/\pi$, and $\log$ is natural unless
+the base is indicated. In particular $m$ need not be integral. With
+$\widehat h(\xi)=\int_{\R^n}h(v)e^{-2\pi i\langle v,\xi\rangle}\dd v$ we have
+\begin{equation}\label{eq:gauss}
+ \widehat{e^{-\pi z|\cdot|^2}}(\xi)=z^{-m}e^{-\pi|\xi|^2/z},\qquad \Re z>0.
+\end{equation}
+Indeed the one-dimensional real Gaussian transform follows by differentiating
+in frequency and integrating by parts, with value $z^{-1/2}$ at frequency zero.
+Take products and continue from $z>0$ with the logarithm real there. We use
+Poisson summation for Schwartz functions: the periodization $\sum_{v\in L}h(v+u)$
+has Fourier coefficients $d^{-1}\widehat h(w)$ at $w\in L^*$, by integration
+over a cell, and its Fourier series converges absolutely.
+
+Let $\mu,\nu$ be nonnegative Borel measures on $[0,\infty)$, with Laplace
+transforms finite on the positive real axis. Write
+\[
+ f(z)=\int e^{-mzx}\dd\mu(x),\qquad G(z)=\int e^{-mzx}\dd\nu(x).
+\]
+We assume $\mu\ne0$ and
+\begin{align}
+ \supp\mu&\subset[q,\infty),\quad q>0,\label{eq:gap}\\
+ G(z)&=z^{-m}\bigl(1+f(1/z)\bigr).\label{eq:cross}
+\end{align}
+An identity for positive real $z$ suffices: domination by the transforms at
+smaller positive arguments gives holomorphy on the right half-plane. Neither
+discreteness of $\nu$ nor a gap above its possible atom at zero is assumed.
+
+\paragraph{Lattices.}
+Take $\mu=\sum_{0\ne v\in L}\delta_{\pi|v|^2/m}$ and
+$\nu=d^{-1}\sum_{w\in L^*}\delta_{\pi|w|^2/m}$. Then $1+f(z)=\Theta_L(z)$,
+where $\Theta_L(z)=\sum_{v\in L}e^{-\pi z|v|^2}$, and
+$G(z)=d^{-1}\Theta_{L^*}(z)$. Poisson summation gives
+$1+f(t)=t^{-m}G(1/t)$, hence \eqref{eq:cross}, with $q=\pi\lambda_1(L)^2/m$.
+
+\paragraph{Periodic point sets.}
+For $N$ distinct cosets $L+v_j$ with minimum center distance at least $r$,
+apply the shifted Poisson formula to get
+\[
+\begin{aligned}
+ 1+f(z)&=\frac1N\sum_{i,j=1}^N\sum_{v\in L} e^{-\pi z|v+v_i-v_j|^2}\\
+ &=\frac{z^{-m}}{Nd}\sum_{w\in L^*}
+ \left|\sum_{j=1}^Ne^{2\pi i\langle w,v_j\rangle}\right|^2e^{-\pi|w|^2/z}.
+\end{aligned}
+\]
+Exactly $N$ self-pairs give the primal constant $1$. The squared modulus gives
+a positive dual measure, with
+\begin{equation}\label{eq:rho}
+ \nu(\{0\})=\frac Nd=:\rho,\qquad q=\frac{\pi r^2}{m}.
+\end{equation}
+Here $\rho$ counts points per unit volume, not the fraction covered by balls.
+
+\section{Normalization by a supremum}
+Set $M=\sup_{t>0}R(t)$, where
+\begin{equation}\label{eq:R}
+ R(t)=t^mf(t)=G(1/t)-t^m.
+\end{equation}
+As $t\downarrow0$, dominated convergence gives $R(t)\to\nu(\{0\})$.
+As $t\to\infty$, $f(t)\le f(1)e^{-mq(t-1)}$ for $t\ge1$, so $R(t)\to0$.
+Thus $0<M<\infty$ and $M\ge\nu(\{0\})$. A positive zero atom itself precludes
+$\mu=0$. No maximizer is needed.
+
+With $u=M^{1/m}$ replace $f(z)$ by $f(uz)$ and $G(z)$ by $u^{-m}G(z/u)$.
+This preserves crossing, replaces $q$ by $uq$, and sends $R(t)$ to
+$u^{-m}R(ut)$. For point sets it is dilation by $\sqrt u=M^{1/n}$.
+Use the same notation for the new pair, so that
+\begin{equation}\label{eq:norm}
+ \sup_{t>0} t^m f(t)=1.
+\end{equation}
+Then for $t>0$ and $\Re z>0$,
+\begin{align}
+ f(t)&\le t^{-m},& G(t)&\le 1+t^{-m},\label{eq:realbounds}\\
+ |f(z)|&\le f(\Re z),& |G(z)|&\le G(\Re z).\label{eq:complexbounds}
+\end{align}
+Define $I(v)=v-1-\log v$ for $v>0$ and set $I_+(v)=0$ for $0<v\le1$,
+$I_+(v)=I(v)$ for $v>1$. Factoring the extra exponential beyond $1/q$ gives
+$f(t)\le e^{-mq(t-1/q)}f(1/q)\le q^m e^{-m(qt-1)}$ for $t\ge1/q$. Hence
+\begin{equation}\label{eq:gapbound}
+ R(t)\le e^{-m I_+(qt)}\qquad(t>0).
+\end{equation}
+At $qt=1$ this gives only $R(t)\le1$.
+
+\begin{proposition}[One-sided gap]\label{prop:gap}
+Along every sequence of pairs satisfying \eqref{eq:gap}, \eqref{eq:cross} and
+\eqref{eq:norm} with $m\to\infty$,
+\begin{equation}\label{eq:target}
+ \limsup_{m\to\infty}q\le p.
+\end{equation}
+\end{proposition}
+We prove this in Sections~3--7. An upper bound $e^{o(m)}$ for a nonnegative
+quantity means its logarithm divided by $m$ has upper limit at most zero,
+with $\log 0=-\infty$. The bounds hold for arbitrary sequences of normalized
+pairs; other parameters are fixed unless stated otherwise.
+
+\section{A strip adapted to crossing}
+On $\strip=\{w:0\le\Re w\le1\}$ set
+\begin{equation}\label{eq:Z}
+ Z(w)=\frac{w}{1-w}\cot(Tw).
+\end{equation}
+After removal of the singularities at $0,1$, this function has no zeros or
+poles on $-1<\Re w<2$, and
+\begin{equation}\label{eq:recip}
+ Z(0)=p,\qquad Z(1)=T,\qquad Z(1-w)=1/Z(w).
+\end{equation}
+Let $\ell=\log Z$ be the holomorphic branch real on $[0,1]$. Define
+\begin{equation}\label{eq:primitive}
+ D(w)=\int_0^w v\ell'(v)\dd v,\qquad
+ \ell'(w)=\frac1w+\frac1{1-w}-\frac{\pi}{\sin\pi w}.
+\end{equation}
+Since $\ell'(1-w)=\ell'(w)$, differentiation and evaluation at $1/2$ give
+\begin{equation}\label{eq:reflect}
+ D(w)-D(1-w)=\ell(w).
+\end{equation}
+In particular $D(0)=0$ and $D(1)=\log T$.
+
+\subsection{Boundary moduli}
+Put $A(y)=\tanh(Ty)/y$, with $A(0)=T$. Direct substitution gives
+\begin{align}
+ Z(1+iy)&=A(y)(1+iy),\label{eq:Zright}\\
+ Z(iy)&=\frac{y\coth(Ty)}{1+y^2}(1+iy).\label{eq:Zleft}
+\end{align}
+Along the right edge, $\frac{d}{dy}\Re D(1+iy)=A'(y)/A(y)$ by
+\eqref{eq:primitive} and \eqref{eq:Zright}. Integrating from zero and using
+\eqref{eq:reflect} on the opposite edge yields
+\begin{equation}\label{eq:edges}
+ \Re D(1+iy)=\log A(y),\qquad \Re D(iy)=-\tfrac12\log(1+y^2).
+\end{equation}
+The first identity is the reason for this choice of primitive: the factor
+$|e^{mD}|$ on the right is exactly $(\Re Z)^m$.
+
+\subsection{Derivative signs and a uniform enlargement}
+We claim
+\begin{align}
+ \Re Z'(w)&>0 &&(w\in\strip),\label{eq:repos}\\
+ \Im Z'(w)&>0 &&(w\in\strip,\ \Im w>0).\label{eq:impos}
+\end{align}
+On the right $\Im Z(1+iy)=\tanh(Ty)$ increases and $A(y)$ decreases for $y>0$
+since $\sinh(2Ty)>2Ty$. For $a_0+ib_0=Z(iy)$ and $y>0$,
+\[
+ \frac{a_0'}{a_0}=\frac{1-y^2}{y(1+y^2)}-\frac\pi{\sinh\pi y},\qquad
+ \frac{b_0'}{b_0}=\frac2{y(1+y^2)}-\frac\pi{\sinh\pi y}.
+\]
+The first is negative: for $0<y<1$ compare
+$\sinh(\pi y)/(\pi y)<(1+y^2)/(1-y^2)$ termwise, since
+$\pi^{2j}/(2j+1)!$ starts below $2$ at $j=1$ and decreases thereafter.
+For $y\ge1$ the sign is immediate. The second is positive by the first two
+terms of $\sinh(\pi y)/(\pi y)>(1+y^2)/2$.
+
+Now $\Re Z'=\partial_y\Im Z$ and $\Im Z'=-\partial_y\Re Z$.
+At the real endpoints $Z'(0)=p$, $Z'(1)=T$; $Z'$ is real along the real axis.
+Apply the harmonic minimum principle on truncated strips, using conjugation for
+the lower half and the upper half-strip for the imaginary part. Since $Z'\to0$
+uniformly at vertical infinity, passage to the limit gives nonnegativity, and
+the strong principle gives the stated strict signs. These are pointwise signs,
+not a uniform lower bound on the unbounded strip.
+
+In particular $Z$ is increasing on $[0,1]$, and $\Re Z>0$ on $\strip$ by
+horizontal integration from the left. For some $\eps_0>0$ we have
+\begin{equation}\label{eq:enlarge}
+ \Re Z(w)>0\qquad(-\eps_0\le\Re w\le1+\eps_0).
+\end{equation}
+Indeed, on bounded parts use compactness, and at infinity use, uniformly for
+$s=\Re w$ in a fixed small enlargement and $y=\Im w$,
+\[
+ Z(s+iy)=i\operatorname{sgn}(y)\left(1+\frac1{s+iy-1}\right)+O(e^{-\pi|y|}).
+\]
+The leading real part is $|y|/((s-1)^2+y^2)$. The expansion follows from the
+exponential formula for the cotangent and can be differentiated on a slightly
+narrower strip. Here $Z,Z'$ are bounded, as is
+$D'=1/(1-w)-\pi w/\sin(\pi w)$ after removal of the singularities. Thus
+$\Re D$ differs from its value on the right edge by a bounded amount at each
+height. These facts will justify contour shifts: for fixed $m$ the estimates
+\eqref{eq:realbounds}--\eqref{eq:complexbounds} cost at most polynomial growth
+in $|y|$ on horizontal segments, while our window decays like $e^{-y^2}$.
+
+\section{A kernel below the turning point}
+The saddle equation takes a simple form because $D'=PZ'$, where
+\begin{equation}\label{eq:P}
+ P(w)=\frac{w}{Z(w)}=(1-w)\tan(Tw).
+\end{equation}
+On $[0,1]$ this increases from $0$ to $p$. In fact $P(1-v)=v\cot(Tv)$,
+whose derivative in $v$ is negative for $0<v\le1$ since
+$t-\sin t\cos t>0$ for $t=Tv>0$. At the endpoint $P'(1)=0$ and
+\begin{equation}\label{eq:turn}
+ p-P(1-v)=\tfrac T3v^2+O(v^4).
+\end{equation}
+For $0\le x\le p$ let $s_x\in[0,1]$ solve $P(s_x)=x$ and put
+\begin{equation}\label{eq:B}
+ B(x)=xZ(s_x)-D(s_x)=s_x-D(s_x).
+\end{equation}
+Differentiating at the stationary point gives, with one-sided limits,
+\begin{equation}\label{eq:Bprime}
+ B(0)=0,\quad B(p)=1+\log p,\quad B'(x)=Z(s_x).
+\end{equation}
+Since $1/x-B'(x)=(1-s_x)/x$, \eqref{eq:turn} implies, as $x\uparrow p$,
+\begin{equation}\label{eq:tangent}
+ E(x):=B(x)-1-\log x=\int_x^p\frac{1-s_t}{t}\dd t
+ \sim\frac{2}{3p}\sqrt{\frac3T}\,(p-x)^{3/2}.
+\end{equation}
+Thus $E(x)>0$ for $0<x<p$ and $E(p)=0$.
+
+\subsection{Vertical descent}
+For every $0\le s\le1$ we have
+\begin{equation}\label{eq:vertical}
+ \Re\{D(s+iy)-P(s)Z(s+iy)\}<D(s)-s\qquad(y\ne0).
+\end{equation}
+Indeed for $w=s+iy$, $y>0$, direct calculation gives
+\[
+\begin{aligned}
+ \Im P(w)&=\frac{(1-s)\sinh\pi y-y\sin\pi s}{\cosh\pi y+\cos\pi s}\ge0,\\
+ \Re P(w)-P(s)&=\frac{\cosh\pi y-1}{\cosh\pi y+\cos\pi s}
+ \bigl(y\coth(Ty)-P(s)\bigr)>0.
+\end{aligned}
+\]
+Use $\sinh\pi y>\pi y$, $\sin\pi s\le\pi(1-s)$ and $y\coth(Ty)>p$. By
+\eqref{eq:repos}--\eqref{eq:impos},
+\[
+ \partial_y\Re\{D(w)-P(s)Z(w)\}
+ =-\Im\bigl((P(w)-P(s))Z'(w)\bigr)<0.
+\]
+The second inequality for $P$ suffices even at $s=1$. Conjugation proves the
+claim for negative heights. Strict descent at $s=1$ does not mean quadratic
+descent there.
+
+\subsection{The integral and its sign}
+Write $\int_{(s)}$ for integration upward on $\Re w=s$. With $W(w)=e^{w^2}$ set
+\begin{equation}\label{eq:K}
+ K_m(x)=\intline{1}W(w)e^{m(D(w)-xZ(w))}\dd w\qquad(x\ge0).
+\end{equation}
+This is real by conjugation. Fix $0<v_0<p$. For $0\le x\le v_0$ move the
+line to $s=s_x$. The phase $\Phi_x=D-xZ$ has $\Phi_x'(s)=0$ and
+$\Phi_x''(s)=P'(s)Z'(s)>0$. Uniformly on this interval,
+\begin{equation}\label{eq:asympt}
+ K_m(x)=\frac{W(s_x)e^{-mB(x)}}{\sqrt{2\pi mP'(s_x)Z'(s_x)}}(1+o(1)).
+\end{equation}
+In particular, for some $c_{v_0}>0$ and all sufficiently large $m$,
+\begin{equation}\label{eq:Kpos}
+ K_m(x)\ge c_{v_0}m^{-1/2}e^{-mB(x)}>0\qquad(0\le x\le v_0).
+\end{equation}
+
+Here are the uniformity details, also used later. Let $\alpha_0>0$ be a
+common lower bound on the second derivatives at the saddles. Taylor's formula
+with a uniform third derivative bound on $|y|\le1$ gives
+\[
+ \Phi_x(s+iy)=\Phi_x(s)-\tfrac12\Phi_x''(s)y^2+O(|y|^3).
+\]
+For some fixed $r_0>0$ the real drop is at least $\alpha_0 y^2/4$ on
+$|y|\le r_0$. Beyond that interval it is at least $\alpha_0 r_0^2/4$ by
+vertical descent. The latter tail, after removing $e^{-mB(x)}$, is exponentially
+small since $|W(s+iy)|=e^{s^2-y^2}$. On the inner interval put $t=\sqrt m\,y$.
+The integrand after removing the saddle value converges uniformly on bounded
+$t$-intervals to the corresponding Gaussian, and is bounded by a constant times
+$e^{-\alpha_0t^2/4}$. Truncation in $t$ therefore gives a uniform $o(1)$.
+The orientation $\dd w=i\dd y$ gives the positive coefficient in
+\eqref{eq:asympt}, which is bounded away from zero after removal of $m^{-1/2}$
+and the exponential. No threshold uniform as $v_0\uparrow p$, sign at $p$,
+or global positivity is asserted.
+
+\section{Controlling the dual measure by descending intervals}
+\begin{proposition}[Dual envelope]\label{prop:envelope}
+For normalized pairs,
+\begin{equation}\label{eq:envelope}
+ \int_{[0,p]}e^{-mB(x)}\dd\nu(x)+\int_{[p,1]}(ex)^{-m}\dd\nu(x)\le e^{o(m)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First observe the uniform tail estimate
+\begin{equation}\label{eq:tail}
+ b^m\int_{[1,\infty)}e^{-mbx}\dd\nu(x)\le2\qquad(b>0).
+\end{equation}
+For $b\le1$ use $b^mG(b)\le1+b^m$. For $b\ge1$ use
+$(be^{1-b})^m G(1)\le2$ by extracting the decay beyond $b=1$.
+
+Fix $C\ge1$. Equations \eqref{eq:cross}, \eqref{eq:recip} and
+\eqref{eq:reflect} give the scaled identity
+\begin{equation}\label{eq:scaled}
+ e^{mD(w)}G(Z(w)/C)=C^m e^{mD(1-w)}\bigl(1+f(CZ(1-w))\bigr).
+\end{equation}
+Integrate against $W(w)\dd w/(2\pi i)$ on $\Re w=1$. The bound
+$A(y)^mG(A(y)/C)\le A(y)^m+C^m$ allows the left side to be integrated
+first in $w$ to give $\int K_m(x/C)\dd\nu(x)$. Keep the constant term on the
+right line, where $|e^{mD(1-w)}|\le1$. Move only the $f$ term to $\Re w=0$.
+There its modulus apart from $W$ is bounded by
+$C^m A(y)^m(CA(y))^{-m}=1$. The horizontal segments vanish by the estimates
+following \eqref{eq:enlarge}. Thus with $C_0=e/(2\sqrt\pi)$,
+\begin{equation}\label{eq:integral}
+ \left|\int K_m(x/C)\dd\nu(x)\right|\le C_0(1+C^m).
+\end{equation}
+We now control the part where the sign is not known. Set
+$H_m(u)=\int_{[u,1]}(ex)^{-m}\dd\nu(x)$ for $p\le u\le1$. On the right line,
+maximizing $b e^{-bx/C}$ over $b>0$ shows that
+\begin{equation}\label{eq:price}
+ A(y)^m e^{-mxA(y)/C}\le C^m(ex)^{-m}\qquad(x>0).
+\end{equation}
+Use this up to $1$ and \eqref{eq:tail} with $b=A(y)/C$ thereafter. Integrating
+the absolute integrand gives
+\begin{equation}\label{eq:highC}
+ \int_{(u,\infty)}|K_m(x/C)|\dd\nu(x)\le C_0C^m(2+H_m(u)).
+\end{equation}
+If $u/C<p$, the entire interval $[0,u]$ now lies in the range of
+\eqref{eq:Kpos} after scaling. Subtract the high part from \eqref{eq:integral}
+and divide by $C^m$ to obtain, for all sufficiently large $m$,
+\begin{equation}\label{eq:bootstrap}
+ \int_{[0,u]}e^{-m(\log C+B(x/C))}\dd\nu(x)
+ \le C_{u,C}\sqrt m\,(1+H_m(u)).
+\end{equation}
+
+\paragraph{Descending the grid.}
+Fix an integer $N$ large enough, $h=(1-p)/N$, and take successively
+$u=1,1-h,\ldots,p+h$. For each step choose $C=(u+h)/p$. Then $u/C<p$ and
+$0<p-x/C\le 2h$ on $[u-h,u]$. By \eqref{eq:tangent}, with $D_0$ independent
+of the grid,
+\[
+ \log C+B(x/C)=1+\log x+E(x/C)\le1+\log x+D_0h^{3/2}.
+\]
+Consequently \eqref{eq:bootstrap} implies
+\begin{equation}\label{eq:step}
+ 1+H_m(u-h)\le(1+C_h\sqrt m\,e^{mD_0h^{3/2}})(1+H_m(u)),
+\end{equation}
+where $C_h$ is a maximum over the fixed finite grid. Including an endpoint
+twice in an upper bound is harmless. We start with $H_m(1)\le G(1)\le2$.
+Taking the upper limit in $m$ \emph{first} gives
+\[
+ \limsup_{m\to\infty}\frac{\log(1+H_m(p))}{m}
+ \le ND_0h^{3/2}=D_0(1-p)\sqrt h.
+\]
+Now let $N\to\infty$. We obtain
+\begin{equation}\label{eq:H}
+ H_m(p)\le e^{o(m)}.
+\end{equation}
+Finally use \eqref{eq:bootstrap} with $u=p$ and any fixed $C>1$. Since
+$B(x/C)\le B(x)$, the upper exponential rate of the first integral in
+\eqref{eq:envelope} is at most $\log C$. Send $C\downarrow1$ last. No uniform
+control of $C_h$ or $C_{p,C}$ in these last limits is needed.
+\end{proof}
+
+\section{Reconstruction with a moving cutoff}
+\begin{proposition}\label{prop:reconstruct}
+For $0<u<1$ and $t=1/Z(u)$,
+\begin{equation}\label{eq:reconstruct}
+ R(t)=\int_{[0,P(u))}e^{-mxZ(u)}\dd\nu(x)+O\left(e^{-mD(u)+o(m)}\right),
+\end{equation}
+uniformly on each compact subinterval of $0<u<1$.
+\end{proposition}
+\begin{proof}
+Define $\HH(w)=W(w)e^{mD(1-w)}f(Z(1-w))$. By crossing,
+\begin{equation}\label{eq:hol}
+ \HH(w)=W(w)\left(e^{mD(w)}G(Z(w))-e^{mD(1-w)}\right).
+\end{equation}
+This subtracts the primal constant, not the dual zero atom. The original
+expression and \eqref{eq:edges} give
+\begin{equation}\label{eq:leftH}
+ |\HH(iy)|\le |W(iy)|.
+\end{equation}
+On the right the subtracted term is bounded in modulus by $|W|$. The part
+of the first term from $x\ge p$ is at most $|W|e^{o(m)}$ in modulus, by
+\eqref{eq:envelope}, \eqref{eq:tail} and \eqref{eq:price} with $C=1$.
+
+Apply Cauchy's formula to $\HH(w)/(w-u)$ on rectangles, with the right side
+upward and the left side downward. The horizontal contributions vanish. On
+the original lines $|w-u|^{-1}$ is uniformly bounded for the specified $u$,
+so only the right integral from $0\le x<p$ remains to be evaluated to within
+$O(e^{o(m)})$. Interchange its integrations, justified by finite mass on
+$[0,p]$ for fixed $m$ and Gaussian decay. For each $x$ move the individual
+integral of $W(w)e^{m(D(w)-xZ(w))}/(w-u)$ to the line of real part
+\[
+ \begin{cases}
+ \max(0,s_x-1/m),&s_x<u,\\
+ \min(1,s_x+1/m),&s_x\ge u.
+ \end{cases}
+\]
+For all sufficiently large $m$ the new line is at distance at least $1/m$
+from $u$ and within $1/m$ of $s_x$. Since $D'-xZ'$ is uniformly bounded on
+the strip for $0\le x\le p$, comparison with \eqref{eq:vertical} bounds the
+shifted integral in absolute value by $O(m)e^{-mB(x)+O(1)}$. The remainder is
+measurable in $x$ and its integral is $O(e^{o(m)})$ by \eqref{eq:envelope}.
+There is no discreteness or spacing requirement on the energies.
+
+Exactly when $s_x<u$ the shift contributes the positive residue
+$W(u)e^{mD(u)-mxZ(u)}$. At equality we move to the right of $u$; that atom
+belongs to the error, not to a half-residue. Indeed the entire residue at
+equality has modulus $W(u)e^{-mB(P(u))}$, already covered by
+\eqref{eq:envelope}. Because $s_x<u$ is equivalent to $x<P(u)$, we obtain
+\[
+ \HH(u)=W(u)e^{mD(u)}\int_{[0,P(u))}e^{-mxZ(u)}\dd\nu(x)+O(e^{o(m)}).
+\]
+By \eqref{eq:reflect} the left side is $W(u)e^{mD(u)}R(1/Z(u))$.
+Divide by the common factor. Here $D(u)>0$ for $u>0$ since $D'=PZ'>0$
+on the real interior.
+\end{proof}
+
+\section{Proof of the one-sided gap bound}
+\begin{proof}[Proof of Proposition~\ref{prop:gap}]
+Otherwise there is a subsequence with $q\ge p+\delta$ for some $\delta>0$.
+Choose $\max(1,1/(p+\delta))<t_1<T$ and $u_1\in(0,1)$ with
+$t_1=1/Z(u_1)$. By \eqref{eq:gapbound}, $R(t_1)\le e^{-c_1m}$ for some
+$c_1>0$. In \eqref{eq:reconstruct}, $D(u_1)>0$, so the nonnegative integral
+is at most $e^{-c_2m}$ for some $c_2>0$ and large $m$. Choose
+$0<x_0<\min(P(u_1),c_2/(2Z(u_1)))$. Then
+\begin{equation}\label{eq:lowmass}
+ \nu([0,x_0])\le e^{-c_2m/2}.
+\end{equation}
+For any $p<t<T$ write $t=1/Z(u)$. The portion of \eqref{eq:reconstruct}
+up to $x_0$ is now exponentially small. On $x_0<x<P(u)$, monotonicity gives
+\begin{equation}\label{eq:remaining}
+ B(x)-xZ(u)=-D(s_x)+x\bigl(Z(s_x)-Z(u)\bigr)\le-D(s_{x_0})<0.
+\end{equation}
+Combine this with \eqref{eq:envelope} and the uniform error in
+\eqref{eq:reconstruct}. For every compact interval $J\subset(p,T)$ there is
+$c_J>0$ such that, eventually,
+\begin{equation}\label{eq:compactR}
+ \sup_{t\in J}R(t)\le e^{-c_Jm}.
+\end{equation}
+Fix $p<t_2<1$ and take $J=[t_2,t_1]$. For $t\le t_2$, monotonicity of $G$
+gives $R(t)\le G(1/t_2)=t_2^m+R(t_2)$. Above $t_1$ use
+\eqref{eq:gapbound} again. Thus $\sup_{t>0}R(t)\le e^{-cm}$ for some $c>0$,
+contradicting the \emph{equality} in \eqref{eq:norm}. This proves
+\begin{equation}\label{eq:gapresult}
+ \limsup_{m\to\infty}q\le\frac2\pi.
+\end{equation}
+\end{proof}
+The argument excludes every fixed excess but need not give $q<p$ in each
+large dimension.
+
+\section{Packing densities and the classical comparison}\label{sec:density}
+For the original measures suppose $q_{\rm orig}=\pi r^2/m$ and
+$0<\rho\le\nu(\{0\})$. Since $q_{\rm norm}=q_{\rm orig}M^{1/m}$ and $M\ge\rho$,
+\eqref{eq:gapresult} implies
+\begin{equation}\label{eq:rhonorm}
+ \limsup_{n\to\infty}\frac{r^2\rho^{2/n}}{n}\le\frac{p}{2\pi}=\frac1{\pi^2}.
+\end{equation}
+For periodic packings use \eqref{eq:rho} and balls of radius $r/2$. With
+$V_n=\pi^{n/2}/\Gamma(1+n/2)$, the unit ball volume, we have
+\[
+ \Delta=\rho V_n(r/2)^n,\qquad
+ \Delta^{2/n}=\frac{nV_n^{2/n}}4\frac{r^2\rho^{2/n}}n,
+ \qquad nV_n^{2/n}\longrightarrow 2\pi e
+\]
+by Stirling's formula.
+
+At fixed dimension periodic packings approximate the supremum of upper
+densities. Indeed, in a cube of side $S$ retain all centers in the cube and
+repeat with period $S+r$ along each axis. Separation between copies is at
+least $r$, and the factor $(S/(S+r))^n$ tends to $1$. Counting centers instead
+of occupied volume costs only a boundary layer of fixed thickness by
+disjointness. For upper density computed in balls of radius $R\to\infty$,
+partition into cubes of side $S\to\infty$ with $S/R\to0$; the cubes meeting
+the boundary have negligible relative volume. Some interior cube then has at
+least the mean density up to $o(1)$ along the chosen sequence. All these limits
+precede the limit in dimension. Choosing in each dimension a periodic density
+within a factor two of the supremum suffices, since $2^{2/n}\to1$. Thus
+\begin{align}
+ \limsup_{n\to\infty}\Delta_n^{2/n}&\le\frac{e}{2\pi},\label{eq:density}\\
+ \limsup_{n\to\infty}\frac{\log_2\Delta_n}{n}&\le-\tfrac12\log_2(2\pi/e)
+ =-0.604400544291677\ldots .\label{eq:exponent}
+\end{align}
+This proves \eqref{thm:packing}.
+
+\subsection{Which exponent is improved?}
+For comparison only, the classical spherical-code exponent of \cite{KL}, in
+the form given in \cite[(2.1), (2.6)]{CZ}, leads to the log-density bound
+\[
+ F(\theta)=\log_2\sin(\theta/2)+(1+h)\log_2(1+h)-h\log_2 h,
+ \quad h=\frac{1-\sin\theta}{2\sin\theta},
+\]
+for $\pi/3\le\theta\le\pi/2$, with $0\log 0=0$. The first term comes from
+averaging the number of centers of unit balls in a ball of radius
+$1/\sin(\theta/2)$. The average is $\Delta\sin(\theta/2)^{-n}$ for a periodic
+packing. Lift the centers in such a ball to the upper hemisphere of the same
+radius in one higher dimension, keeping their original coordinates. Chord
+lengths do not decrease, so the angular separation is at least $\theta$.
+The other two terms are the historical spherical-code benchmark, not an input
+to our bound.
+
+Set $s=\sin\theta$, $c=\sqrt{1-s^2}$. The sign of $\mathrm{d}F/\mathrm{d}s$
+is the sign of
+\[
+ J(s)=s(1+1/c)-\log\frac{1+s}{1-s},\qquad
+ J'(s)=\frac{c^3-2c+1}{c^3}>0\quad(0<c\le1/2).
+\]
+The numerator decreases on this interval and is positive at $1/2$.
+The zero is bracketed by $0.89098608074892351<s<0.89098608074892353$,
+with $J$ negative at the lower endpoint. Thus the minimum is unique and
+\[
+ 0.599055766860<-\min F<0.599055766861
+ <0.604400544291<\alpha<0.604400544292.
+\]
+For an elementary way to check the displayed intervals, use
+$\sin(\theta/2)=\sqrt{(1-c)/2}$ and bracket each square root by consecutive
+multiples of $10^{-30}$ by squaring. For each logarithm reduce the argument by
+powers of two to $1\le z\le2$, put $v=(z-1)/(z+1)$, and use
+\[
+ 0\le\log z-2\sum_{j=0}^{39}\frac{v^{2j+1}}{2j+1}
+ \le\frac{2v^{81}}{81(1-v^2)}.
+\]
+This also gives $\log 2$; for $\pi$ use the first 30 terms and the alternating
+remainder in each arctangent of $16\arctan(1/5)-4\arctan(1/239)$.
+The improvement is about $0.00534477743$ bits per dimension, not a constant
+factor in density.
+
+\section{From crossing to the Cohn--Elkies infimum}\label{sec:ce}
+Fix $n$ and $r>0$. For a real even auxiliary function $g$ require
+\[
+ g(v)\le0\quad(|v|\ge r),\qquad \widehat g(w)\ge0\quad(w\in\R^n),
+ \qquad \widehat g(0)>0.
+\]
+Let $B_{\CE}(r)$ be the infimum of $g(0)/\widehat g(0)$ under these constraints
+in the Cohn--Elkies admissible class \cite{CE}: one may take continuous
+functions for which both $g$ and $\widehat g$ are $O((1+|v|)^{-n-\eta})$ for
+some $\eta>0$. The argument also works with the Schwartz class alone.
+The decay gives absolute convergence of the periodization and its Fourier
+series, so the same shifted summation formula holds. Applied to $g$ in the
+periodic average of Section~1 it gives $g(0)\ge\rho\widehat g(0)$ by keeping
+only the dual zero term. Thus
+\[
+ \Delta_n\le\Delta_n^{\CE}:=V_n(r/2)^nB_{\CE}(r),
+\]
+independently of $r$ by dilation. Averaging over rotations preserves the signs
+and the ratio, so restriction to radial tests makes no difference.
+
+Let $B_{\rm G}(r)$ denote the analogous point-density infimum for finite real
+linear combinations of $e^{-\pi t|v|^2}$ with $t>0$. We use only
+$B_{\CE}(r)\le B_{\rm G}(r)$. Testing on $r\Z^n$ shows $B_{\rm G}(r)\ge r^{-n}$;
+finiteness follows from the two-Gaussian witness below.
+
+\begin{lemma}[A closed cone of Laplace data]\label{lem:cone}
+Let $q=\pi r^2/m$. For $0<\beta<B_{\rm G}(r)$ there exist nonnegative measures
+$\mu,\sigma$ supported on $[q,\infty)$ and $[0,\infty)$, respectively, with
+finite positive-argument Laplace transforms, such that for every $t>0$,
+\begin{equation}\label{eq:dualpair}
+ 1+\int e^{-mtx}\dd\mu(x)=t^{-m}\left(\beta+\int e^{-mx/t}\dd\sigma(x)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the product topology on $\R^{\mathbb Q_{>0}}$ form the convex cone of
+vectors with coordinates
+\[
+ V_t=t^{-m}\int e^{-mx/t}\dd\sigma(x)-\int e^{-mtx}\dd\mu(x)
+\]
+for measures as above, without imposing \eqref{eq:dualpair}. To see that the
+cone is closed, take any convergent sequence of these vectors. For any small
+rational $a>0$ choose a rational $b>a$ large enough that
+$(b-a)q>\log(b/a)$, and choose $A$ satisfying
+\begin{equation}\label{eq:witness}
+ e^{-m(b-a)q}<A<(a/b)^m.
+\end{equation}
+Then $g(v)=e^{-\pi b|v|^2}-Ae^{-\pi a|v|^2}$ is feasible, and
+\[
+\begin{aligned}
+ V_b-AV_a\ \ge{}& (A-e^{-m(b-a)q})\int e^{-ma x}\dd\mu(x)\\
+ &+(b^{-m}-Aa^{-m})\int e^{-mx/b}\dd\sigma(x).
+\end{aligned}
+\]
+Both coefficients are strictly positive. The convergent coordinates therefore
+control each measure separately at arbitrarily small positive parameters.
+
+These estimates bound masses on compact intervals uniformly along the sequence.
+By vague compactness for positive measures and diagonal extraction, pass to a
+common vaguely converging subsequence with both support conditions preserved.
+For either measure and any target parameter $t>0$, choose a controlled
+$0<t'<t$. The tail beyond $R$ of the transform at $t$ is bounded by
+$e^{-m(t-t')R}$ times the uniform bound at $t'$. The limit measure obeys the
+same bound at $t'$ by approximation from below with compactly supported
+cutoffs. Hence all Laplace integrals converge, and the limit represents the
+limiting vector. The product is countable and metrizable, so this proves
+closedness.
+
+If $(1-\beta t^{-m})_t$ were outside this cone, strict separation of a point
+from a closed convex cone in a locally convex space would give a continuous
+linear functional nonnegative on the cone and negative on this vector. It uses
+only finitely many coordinates: a basic neighborhood of zero leaves all
+others unrestricted. Write the functional as $\sum_t c_t V_t$ and set
+$g(v)=\sum_t c_t e^{-\pi t|v|^2}$. Taking single Dirac masses for $\mu$ and
+$\sigma$ separately gives $-g(v)\ge0$ for $|v|\ge r$ and $\widehat g(w)\ge0$
+everywhere, by \eqref{eq:gauss}. Yet $g(0)-\beta\widehat g(0)<0$.
+Fourier inversion gives $g(0)=\int\widehat g\ge0$, forcing $\widehat g(0)>0$.
+This contradicts the definition of $B_{\rm G}(r)$. Thus the vector belongs to
+the cone. Continuity extends the resulting identity from rational to all
+positive $t$.
+\end{proof}
+
+Take $\nu=\beta\delta_0+\sigma$. Then \eqref{eq:dualpair} gives crossing with
+$\nu(\{0\})\ge\beta$, not necessarily equality. Use $\beta=B_{\rm G}(r)/2$ in
+each dimension and apply \eqref{eq:rhonorm} with $\rho=\beta$. Since
+$2^{2/n}\to1$, the conversion of Section~\ref{sec:density} gives
+\begin{equation}\label{eq:ceresult}
+ \limsup_{n\to\infty}(\Delta_n^{\CE})^{2/n}
+ \le\limsup_{n\to\infty}\bigl(V_n(r/2)^n B_{\rm G}(r)\bigr)^{2/n}
+ \le\frac e{2\pi}.
+\end{equation}
+This proves \eqref{thm:ce} without constructing sharp auxiliary functions,
+assuming attainment, or asserting density of finite Gaussian sums under sign
+constraints. In particular we do not identify the two infima.
+
+\clearpage
+\part{The ordinary Hermite constant}
+\section{What equality would require}
+By \eqref{eq:rhonorm} applied to lattices, $\limsup\gamma_n/n\le1/\pi^2$.
+If equality held, we could take a subsequence of covolume-one lattices with
+$\lambda_1(L)^2/n\to1/\pi^2$, using approximants to each supremum.
+For these lattices $q_{\rm orig}\to p$ and $M\ge1$. After normalization,
+$q=q_{\rm orig}M^{1/m}\ge q_{\rm orig}$. Equation~\eqref{eq:gapresult}
+squeezes $q\to p$ and $M^{1/m}\to1$. The new covolume is $d=M$, so the
+normalized sequence satisfies
+\begin{equation}\label{eq:sequence}
+ \sup_{t>0}t^mf(t)=1,\qquad q\longrightarrow p,\qquad
+ \nu(\{0\})=d^{-1}=e^{-o(m)}.
+\end{equation}
+The last condition is a lower bound on a mass, not on any dual length. It need
+not hold for an arbitrary normalized pair. We will contradict \eqref{eq:sequence}.
+
+\section{Partial Poisson summation and a boundary arc}
+\subsection{A signed two-point identity}
+Let $a>0$, $b\in\R$. In $|\Theta_L(a+ib)|^2$ use $x,y\in L$, $v=x-y$,
+$u=y+v/2$. Then $|x|^2+|y|^2=2|u|^2+|v|^2/2$ and
+$|x|^2-|y|^2=2\langle u,v\rangle$. For fixed $v$ the inner sum is over
+$u\in L+v/2$ of $e^{-2\pi a|u|^2}e^{-2\pi i b\langle u,v\rangle}$, whose
+Fourier transform is $(2a)^{-m}e^{-\pi|w+bv|^2/(2a)}$. The shift contributes
+$e^{\pi i\langle w,v\rangle}=(-1)^{\langle w,v\rangle}$. Replace $w$ by $-w$;
+the parity is unchanged. Thus
+\begin{equation}\label{eq:pair}
+ |\Theta_L(a+ib)|^2=\frac{(2a)^{-m}}d
+ \sum_{\substack{v\in L\\w\in L^*}}
+ (-1)^{\langle v,w\rangle}e^{-\pi a|v|^2/2-\pi|w-bv|^2/(2a)}.
+\end{equation}
+The quadratic form is positive definite, so the double sum is absolutely
+convergent. It is not termwise nonnegative.
+
+\subsection{Three disjoint groups}
+Suppose $0<a<1/2$ and $0<b<1$. Write
+\[
+ s=a/2,\quad \lambda=1/(2a),\quad 1<\lambda_0<\lambda,\quad
+ 0<\delta<\min(b/2,1-b),\quad B_0=b+\delta,\quad r=\lambda_1(L).
+\]
+Take absolute values termwise in \eqref{eq:pair} and multiply by $a^{2m}$;
+the prefactor becomes $s^m/d$.
+
+\paragraph{I. The terms $v=0$.} All such terms together contribute
+\begin{equation}\label{eq:groupone}
+ s^m G(\lambda).
+\end{equation}
+\paragraph{II. The terms $v\ne0$, $|w-bv|<\delta r$.}
+Fix \emph{the dual vector $w$}. Two different primal vectors would imply
+$br\le b|v_1-v_2|<2\delta r$, which is impossible. Also
+$|w|\le b|v|+\delta r\le B_0|v|$. Discarding the second Gaussian, the
+contribution is therefore at most
+\begin{equation}\label{eq:grouptwo}
+ s^mG(s/B_0^2)\le s^m+B_0^{2m}.
+\end{equation}
+The reverse multiplicity estimate would require information about the dual
+minimum; this one uses only the primal minimum.
+
+\paragraph{III. The terms $v\ne0$, $|w-bv|\ge\delta r$.}
+Extract $e^{-mq(\lambda-\lambda_0)\delta^2}$ from the second Gaussian, since
+$mq=\pi r^2$. For every $u\in\R^n$,
+\begin{equation}\label{eq:shift}
+ \frac1d\sum_{w\in L^*} e^{-\pi\lambda_0|w-u|^2}\le G(\lambda_0).
+\end{equation}
+Indeed the Fourier coefficients of the left side as a function of $u$ are
+$\lambda_0^{-m}e^{-\pi|v|^2/\lambda_0}\ge0$ for $v\in L$, so its maximum is at
+zero. After extracting the decay, extend the remaining sum to all pairs.
+Since $s^m\Theta_L(s)\le1+s^m$, this group contributes at most
+\begin{equation}\label{eq:groupthree}
+ (1+s^m)G(\lambda_0)e^{-mq(\lambda-\lambda_0)\delta^2}.
+\end{equation}
+Combining the bounds gives the finite-dimensional inequality
+\begin{equation}\label{eq:contract}
+ \begin{aligned}
+ a^{2m}|\Theta_L(a+ib)|^2\le{}& s^mG(\lambda)+s^m+B_0^{2m}\\
+ &+(1+s^m)G(\lambda_0)e^{-mq(\lambda-\lambda_0)\delta^2}.
+ \end{aligned}
+\end{equation}
+
+\subsection{A uniform saving on an arc}
+Let $\arc=\{y:5/2\le |y|\le3\}$. On this set the real and imaginary parts of
+$Z(1+iy)$ satisfy $0<a<0.4$ and $0.999<|b|<0.99985$, by
+\eqref{eq:Zright} and the endpoint values of $\tanh$. These strict inequalities
+persist on a fixed neighborhood by compactness. By conjugation use $|b|$ in
+the estimates. For $\delta=10^{-5}$ and $\lambda_0=1.05$, we have
+$B_0<0.99986$, $s<0.2$, $\lambda>1.25$, and both $G$ factors are at most $2$.
+Eventually $q\ge0.6$, so $q(\lambda-\lambda_0)\delta^2\ge1.2\cdot10^{-11}$.
+Taking the square root of \eqref{eq:contract} and adding $a^m$ to pass from
+$\Theta_L$ to $f$ gives, for some fixed $\eta,\eps_1>0$ and all large $m$,
+\begin{equation}\label{eq:arc}
+ (\Re z)^m|f(z)|\le e^{-\eta m},\qquad
+ z=Z(1+\eps-iy),\quad y\in\arc,\quad |\eps|\le\eps_1.
+\end{equation}
+This is a lattice-specific estimate. Its constants describe this arc only,
+not a numerical saving for the Hermite constant. The strict margin in
+\eqref{eq:grouptwo} would disappear at $|b|=1$.
+
+\section{Constructing an analytic tilt}
+We need to exploit \eqref{eq:arc} while retaining a sign for the low-energy
+kernel. We construct a function $\psi$, holomorphic on a neighborhood of the
+closed strip, real on the real axis, such that for a constant $\kappa>0$,
+\begin{align}
+ \psi(0)&=0,\qquad \psi'(0)=1,\label{eq:psi0}\\
+ \Re\psi(1+iy)&=-\kappa,\label{eq:psiright}\\
+ \Re\psi(iy)&\le-\kappa\frac{y^2}{1+y^2}\qquad(y\notin\arc).\label{eq:psileft}
+\end{align}
+Its real part and its derivatives of orders one through three will be bounded
+on a slightly enlarged strip. The left datum can be large on $\arc$; that is
+precisely where we have the separate estimate \eqref{eq:arc}.
+
+Put $a_*=5/2$, $b_*=3$, $y_*=11/4$ and, for $\sigma>0$, let
+\[
+ g(y)=-\frac{y^2}{1+y^2}+
+ \frac{y^2(y^2-a_*^2)(b_*^2-y^2)}{((y^2-y_*^2)^2+\sigma^2)^2}.
+\]
+This even rational function vanishes at zero and is at most $-y^2/(1+y^2)$
+off $\arc$. Take the harmonic function with data $g$ on the left and $-1$ on
+the right:
+\[
+ U(s,y)=\int_{\R}\frac{\sin\pi s}{2(\cosh(\pi(y-t))-\cos\pi s)}g(t)\dd t-s,
+ \qquad 0<s<1.
+\]
+Indeed the kernel is half the real part of $\cot(T(s+i(y-t)))$. Its integral
+in $t$ is $1-s$ by the substitution $v=e^{\pi(t-y)}$, and it concentrates at
+$t=y$ as $s\downarrow0$ since its mass outside each fixed neighborhood tends
+to zero. This proves boundedness and the boundary values; differentiation on
+compact interior sets gives harmonicity. Since $g(t)=O(t^2)$ near zero,
+dominated convergence in $U(s,0)/s$ gives
+\[
+ d_*:=U_s(0,0)=\frac\pi2\int_{\R}\frac{g(t)}{\cosh\pi t-1}\dd t-1.
+\]
+As $\sigma\downarrow0$ the second summand of $g$ contributes at least a
+constant times $\sigma^{-3}$ near $y_*$: on $|t-y_*|\le\sigma$ the numerator
+is bounded below and the denominator is $O(\sigma^4)$. Its negative part is
+away from both peaks and has bounded weighted integral uniformly in $\sigma$.
+Thus we may fix $\sigma$ with $d_*>0$.
+
+Let $\Re\psi=U/d_*$ and $\kappa=1/d_*$. A harmonic conjugate exists on the
+simply connected strip. Since $U$ is even in $y$, its conjugate is constant
+on the real segment; set this constant to zero. The boundary data extend
+analytically with uniformly bounded values to bands of positive width for this
+fixed $\sigma$. On the left subtract $g(-iw)/d_*$ from $\psi$, and on the
+right subtract $-\kappa$. In each case the difference has zero boundary real
+part, so harmonic reflection gives an extension of the real part across that
+edge, and hence of the analytic function. The real part stays bounded on a
+uniform enlargement. Interior derivative estimates for harmonic functions
+and the Cauchy--Riemann equations bound the required derivatives on a smaller
+enlargement. No global bound on $\Im\psi$ is needed. This proves
+\eqref{eq:psi0}--\eqref{eq:psileft}.
+
+\section{The deformed primal contour}
+For small $\eps>0$ define
+\begin{equation}\label{eq:tilted}
+ K_{m,\eps}(x)=\intline{1} W(w)
+ \exp\!\bigl(m(D(w)+\eps\psi(w)-xZ(w))\bigr)\dd w.
+\end{equation}
+Apply \eqref{eq:scaled} with $C=1$ and multiply by $e^{m\eps\psi(w)}$.
+Keep the tilt at $w$, not $1-w$. Shift only the nonconstant primal term,
+now to $\Re w=-\eps$, to get
+\begin{equation}\label{eq:tiltedcross}
+\begin{aligned}
+ \int K_{m,\eps}(x)\dd\nu(x)
+ &=\intline{1} W(w)e^{m(D(1-w)+\eps\psi(w))}\dd w\\
+ &\quad+\intline{-\eps} W(w)e^{m(D(1-w)+\eps\psi(w))}f(Z(1-w))\dd w.
+\end{aligned}
+\end{equation}
+The same absolute bounds as for \eqref{eq:scaled} apply, since \eqref{eq:enlarge}
+holds and $\Re\psi$ is bounded. By \eqref{eq:edges} and \eqref{eq:psiright}
+the first integral has absolute value at most
+\begin{equation}\label{eq:constant}
+ C_0 e^{-\kappa\eps m}.
+\end{equation}
+
+\subsection{Matching at the right boundary}
+For the second integral write
+\[
+ a_\eps(y)=\Re Z(1+\eps-iy),\qquad
+ J_\eps(y)=\Re D(1+\eps-iy)-\log a_\eps(y).
+\]
+At $w=1-iy$, $P(w)=1/A(y)$ is real. By $D'=PZ'$ and \eqref{eq:edges},
+\begin{equation}\label{eq:match}
+ J_0(y)=0,\qquad \left.\partial_\eps J_\eps(y)\right|_{\eps=0}=0.
+\end{equation}
+The second derivative on this edge equals
+$\Re(P'(w)Z'(w))+(\Re Z'(w)/A(y))^2$. In a band around the edge it is
+uniformly bounded: at infinity $a_\eps\asymp |y|^{-1}$,
+$Z'=O(|y|^{-2})$, $Z''=O(|y|^{-3})$ and $D''=O(1)$ by Section~3, and on
+bounded sets $a_\eps$ stays positive. It follows that
+\begin{equation}\label{eq:uniformJ}
+ J_\eps(y)=O(\eps^2)\qquad(y\in\R).
+\end{equation}
+At zero height \eqref{eq:reflect} gives $J_\eps(0)=D(-\eps)$ and
+$D''(0)=\ell'(0)=1$. By continuity of the second derivative and
+\eqref{eq:match} we obtain the joint estimate
+\begin{equation}\label{eq:localJ}
+ J_\eps(y)=(\tfrac12+o(1))\eps^2\qquad((\eps,y)\to(0,0)).
+\end{equation}
+
+\subsection{The competing exponents}
+After removing $|W|$, the modulus of the second integrand in
+\eqref{eq:tiltedcross} is at most $\exp(m\mathcal E_{\eps,q}(y))$, where
+by \eqref{eq:complexbounds}, \eqref{eq:gapbound} and \eqref{eq:arc},
+\begin{equation}\label{eq:primalcost}
+ \mathcal E_{\eps,q}(y)=J_\eps(y)+\eps\Re\psi(-\eps+iy)-
+ \begin{cases}
+ I_+(q a_\eps(y)),&y\notin\arc,\\
+ \eta,&y\in\arc.
+ \end{cases}
+\end{equation}
+We claim there is a fixed $\tau>0$ such that for every sufficiently small
+fixed $\eps>0$, then for all sufficiently large $m$ along \eqref{eq:sequence},
+\begin{equation}\label{eq:strictcost}
+ \sup_y\mathcal E_{\eps,q}(y)\le-(\tfrac12+3\tau)\eps^2.
+\end{equation}
+
+First take $q=p$. Near $(\eps,y)=(0,0)$ Taylor expansion using
+\eqref{eq:Zright} and $Z'(1)=T$ gives
+\begin{equation}\label{eq:localZ}
+ a_\eps(y)=T+T\eps-\tfrac{T^3}3 y^2+O(\eps^2+\eps y^2+y^4).
+\end{equation}
+Moreover \eqref{eq:psi0} and \eqref{eq:psileft} give
+\[
+ \Re\psi(-\eps+iy)\le-\kappa\frac{y^2}{1+y^2}-\eps+o(\eps)
+\]
+in this joint limit, by integrating the horizontal derivative. On a sequence
+with $\eps\downarrow0$ and $y^2/\eps\to Y<\infty$, put $\chi=T^2/3$.
+Then $p a_\eps(y)-1=\eps(1-\chi Y)+o(\eps)$. Writing $v_+=\max(v,0)$, use
+$I_+(1+v)=\tfrac12(v_+)^2+O(|v|^3)$ and \eqref{eq:localJ} to find
+\begin{equation}\label{eq:limsupcost}
+ \limsup\frac{\mathcal E_{\eps,p}(y)}{\eps^2}
+ \le-\tfrac12-\kappa Y-\tfrac12(1-\chi Y)_+^2.
+\end{equation}
+This is an upper bound, not an equality for the rational profile. In particular,
+with $r_*=\min(1,\kappa/\chi)$,
+\begin{equation}\label{eq:cstar}
+ c_*:=\min_{Y\ge0}\{\kappa Y+\tfrac12(1-\chi Y)_+^2\}
+ =r_*-\tfrac12r_*^2>0.
+\end{equation}
+Indeed the objective tends to infinity and minimization on $[0,1/\chi]$
+gives the stated value.
+
+If $y\to0$ but $y^2/\eps\to\infty$, the term
+$-\kappa\eps y^2/(1+y^2)$ dominates all $O(\eps^2)$ costs. If $|y|$ stays
+away from zero off the arc, \eqref{eq:psileft} and the bounded horizontal
+derivative give a negative term of order $\eps$ uniformly, including at
+infinity. On the arc the fixed $-\eta$ dominates the bounded multiple of
+$\eps$. Every sequence of heights has a subsequence covered by these cases or
+\eqref{eq:limsupcost}. Thus the upper limit of the supremum divided by
+$\eps^2$ is at most $-1/2-c_*$ at $q=p$.
+
+Choose $0<\tau<c_*/8$. For small $\eps$ the estimate holds at $q=p$ with
+$4\tau$ instead of $3\tau$. Since $I_+$ is $1$-Lipschitz on $(0,\infty)$ and
+$a_\eps$ is uniformly bounded, the cost changes by at most a constant times
+$|q-p|$. After fixing $\eps$, let $m$ grow to obtain \eqref{eq:strictcost}.
+Choose $\eps$ small enough also that $\kappa\eps>(1/2+3\tau)\eps^2$.
+The absolute integrals of the windows are uniformly bounded. Absorbing their
+fixed factors with the spare $\tau$, \eqref{eq:tiltedcross} gives
+\begin{equation}\label{eq:totaltilt}
+ \left|\int K_{m,\eps}(x)\dd\nu(x)\right|
+ \le e^{-m(1/2+2\tau)\eps^2}.
+\end{equation}
+
+\section{High dual energies without a sign assumption}
+Set $x_\eps=p-\eps^{3/4}$. On the right line the tilt multiplies the
+\emph{modulus of the integrand} by $e^{-\kappa\eps m}$, not the integral by a
+real constant. We estimate the integral of the absolute integrand before any
+cancellation. Uniformly in the height, the mass integral of
+$A(y)^m e^{-mxA(y)}$ on $[p,1]$ is at most $H_m(p)$ by \eqref{eq:price}, and
+on $[1,\infty)$ at most $2$ by \eqref{eq:tail}. For $x_\eps\le x\le p$,
+\[
+ A(y)^m e^{-mxA(y)}\le (ex)^{-m}=e^{-mB(x)}e^{mE(x)},
+ \qquad 0\le E(x)=O(\eps^{9/8})
+\]
+by \eqref{eq:tangent}. Apply \eqref{eq:envelope} and integrate against
+$|W(1+iy)|\dd y/(2\pi)$. For small fixed $\eps$ and large $m$,
+\begin{equation}\label{eq:hightilt}
+ \int_{[x_\eps,\infty)}|K_{m,\eps}(x)|\dd\nu(x)
+ \le \exp\!\bigl(m[-\kappa\eps+O(\eps^{9/8})+o(1)]\bigr)
+ \le e^{-\kappa\eps m/2}.
+\end{equation}
+The strict inequality $9/8>1$ is essential here. This estimate uses no sign of
+the kernel on the high part.
+
+\section{Positivity on the low interval}
+We prove that for every sufficiently small fixed $\eps>0$, eventually
+\begin{equation}\label{eq:lowpos}
+ K_{m,\eps}(x)>0\qquad(0\le x\le x_\eps).
+\end{equation}
+Write $F_{\eps,x}=D+\eps\psi-xZ$. Only near the real saddle interval define
+\[
+ P_\eps(w)=P(w)+\eps\frac{\psi'(w)}{Z'(w)}.
+\]
+This is regular there because $Z'$ has a positive minimum on $[0,1]$.
+No assertion about zeros of $Z'$ elsewhere is needed. A real saddle satisfies
+$P_\eps(s)=x$.
+
+Since $P'(0)=T$ and $Z'(0)=p$,
+$P_\eps(-2\eps)=-2T\eps+T\eps+O(\eps^2)<0$. Choose a fixed $d_0>0$ with
+$Td_0^2/3<1$. Then \eqref{eq:turn} gives
+\[
+ P_\eps(1-d_0\eps^{3/8})=p-\tfrac T3d_0^2\eps^{3/4}+O(\eps)>x_\eps.
+\]
+The unperturbed derivative is bounded below by a positive multiple of $1-s$
+near $1$ and by a positive constant elsewhere on this interval. Its minimum
+is thus at least a constant times $\eps^{3/8}$, while the derivative
+perturbation is $O(\eps)$. Hence $P_\eps$ is strictly increasing there, and
+for each $0\le x\le x_\eps$ there is a unique saddle in the interval
+\begin{equation}\label{eq:saddleloc}
+ -2\eps\le s_{\eps,x}\le1-d_0\eps^{3/8}.
+\end{equation}
+At this saddle $F_{\eps,x}''(s)=P_\eps'(s)Z'(s)>0$.
+
+\subsection{Preserving the vertical maximum}
+For $0\le s\le1$ and $0<y\le1$ we have the quantitative bound
+\begin{equation}\label{eq:ImP}
+ \Im P(s+iy)\gg(1-s)y.
+\end{equation}
+Indeed with $v=1-s$ the numerator in Section~4 is
+$v(\sinh\pi y-\pi y)+y(\pi v-\sin\pi v)\gg vy(y^2+v^2)$,
+by the cubic expansions at zero and positivity on the remaining compact
+intervals. The denominator $\cosh\pi y-\cos\pi v$ is $O(y^2+v^2)$.
+Using the positive minimum of $\Re Z'$ on this rectangle and the other
+nonnegative term in the derivative proof of \eqref{eq:vertical}, we get
+\begin{equation}\label{eq:quantslope}
+ \partial_y\Re\{D(s+iy)-P(s)Z(s+iy)\}\le-c(1-s)y
+\end{equation}
+for some $c>0$. For the small negative part of \eqref{eq:saddleloc}, divide
+the left side by $y$ first. This quotient extends continuously to $y=0$ with
+value $-P'(s)Z'(s)$, and is strictly negative at $s=0$ for all $0\le y\le1$.
+Compactness therefore gives a bound $-c' y$ for the derivative for all
+sufficiently small negative $s$ as well.
+
+At $s=s_{\eps,x}$ the perturbation of this vertical derivative is
+\[
+ \eps\Re\left[i\left(\psi'(s+iy)-\frac{\psi'(s)}{Z'(s)}Z'(s+iy)\right)\right]
+ =O(\eps y),
+\]
+since it vanishes at $y=0$ and the derivatives are uniformly bounded.
+Equation~\eqref{eq:saddleloc} gives $1-s\ge d_0\eps^{3/8}\gg\eps$. Thus the
+strict decrease persists up to height $1$.
+
+For $y\ge1$ the drop in \eqref{eq:vertical} is bounded below by the drop at
+$1$, uniformly positive for $s\in[0,1]$ by compactness. Boundedness of
+$D',Z,Z'$ controls horizontal displacement into $-2\eps\le s<0$ by $O(\eps)$,
+uniformly even at infinity. The remaining perturbation changes the drop by
+$O(\eps)$ since $\Re\psi$ and $Z$ are bounded and $x-P(s)=O(\eps)$. The
+positive gap therefore persists. Conjugation handles $y<0$.
+
+Shift the line in \eqref{eq:tilted} to $s=s_{\eps,x}$, using the holomorphic
+phase $F_{\eps,x}$ itself. The local Taylor bounds and the separated complement
+used for \eqref{eq:asympt} now apply on a compact family for \emph{fixed}
+$\eps$: the curvature has a positive minimum, and the drop outside every
+fixed small neighborhood is uniformly positive. We obtain
+\begin{equation}\label{eq:tiltasympt}
+ K_{m,\eps}(x)=\frac{W(s)e^{mF_{\eps,x}(s)}}
+ {\sqrt{2\pi mP_\eps'(s)Z'(s)}}(1+o(1)),\qquad s=s_{\eps,x},
+\end{equation}
+uniformly for $0\le x\le x_\eps$. The leading coefficient is real and
+positive, proving \eqref{eq:lowpos}. We never pass through a moving degenerate
+saddle with $m\to\infty$.
+
+\subsection{The zero-energy saddle}
+At $x=0$, $D''(0)=\psi'(0)=1$ gives $s_{\eps,0}=-\eps+O(\eps^2)$ by the
+stationary equation. Substitution into $D(w)=w^2/2+O(w^3)$ and
+$\psi(w)=w+O(w^2)$ yields $F_{\eps,0}(s_{\eps,0})=-\eps^2/2+O(\eps^3)$.
+The prefactor in \eqref{eq:tiltasympt} costs $o(m)$ in the logarithm, so
+\begin{equation}\label{eq:zero}
+ K_{m,\eps}(0)=\exp\!\left(m\left[-\tfrac12\eps^2+O(\eps^3)+o(1)\right]\right).
+\end{equation}
+
+\section{The strict contradiction}
+\paragraph{Order of limits.}
+Fix the arc and the profile first, then $0<\tau<c_*/8$, then $\eps>0$
+sufficiently small for all the preceding estimates. In particular take
+$\kappa\eps/2>(1/2+2\tau)\eps^2$ and make the cubic error in \eqref{eq:zero}
+at most $\tau\eps^2/2$. Only now let $m\to\infty$ along \eqref{eq:sequence}.
+The $o(1)$ in \eqref{eq:zero} and the normalized logarithmic cost of the zero
+atom can together be made less than $\tau\eps^2/2$ in absolute value.
+Thus \eqref{eq:lowpos} and \eqref{eq:sequence} imply
+\begin{equation}\label{eq:lower}
+ \int_{[0,x_\eps)}K_{m,\eps}(x)\dd\nu(x)
+ \ge K_{m,\eps}(0)\nu(\{0\})\ge e^{-m(1/2+\tau)\eps^2}.
+\end{equation}
+On the other hand, \eqref{eq:totaltilt} and \eqref{eq:hightilt} give
+\begin{equation}\label{eq:upper}
+\begin{aligned}
+ \int_{[0,x_\eps)}K_{m,\eps}(x)\dd\nu(x)
+ &\le\left|\int K_{m,\eps}(x)\dd\nu(x)\right|
+     +\int_{[x_\eps,\infty)}|K_{m,\eps}(x)|\dd\nu(x)\\
+ &\le2e^{-m(1/2+2\tau)\eps^2}.
+\end{aligned}
+\end{equation}
+The cutoff atom, if any, is in the high integral. The ratio of the lower to
+the upper bound is $\tfrac12 e^{m\tau\eps^2}\to\infty$, a contradiction.
+This excludes every sequence approaching the non-strict upper endpoint, so
+\begin{equation}\label{eq:strict}
+ \limsup_{n\to\infty}\frac{\gamma_n}{n}<\frac1{\pi^2}.
+\end{equation}
+This proves \eqref{thm:lattice}. Equivalently, some absolute $\delta_{\rm lat}>0$
+satisfies $\gamma_n\le(1/\pi^2-\delta_{\rm lat})n$ for all sufficiently large
+$n$. We give no numerical value for this saving. The argument used the
+lattice identity \eqref{eq:pair} and a subexponentially costly zero atom;
+it does not give a strict endpoint for unrestricted packings, general
+normalized pairs or the Cohn--Elkies infimum.
+
+\clearpage
+\part{Finite checks and reproducibility}
+\section{Normalizations and parity}
+The following examples check the scales of \eqref{eq:gauss} and the signs in
+\eqref{eq:pair}. They do not supply asymptotic evidence by extrapolation, nor
+do we use or prove optimality in any of the listed dimensions. The last column
+counts shortest nonzero vectors.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$L$ & $n$ & $d$ & $\lambda_1(L)^2$ & $\lambda_1(L^*)^2$ & $q_{\rm orig}$ & Count\\
+\midrule
+$\Z^n$ & $n$ & $1$ & $1$ & $1$ & $2\pi/n$ & $2n$\\
+$A_2$ & $2$ & $\sqrt3$ & $2$ & $2/3$ & $2\pi$ & $6$\\
+$D_4$ & $4$ & $2$ & $2$ & $1$ & $\pi$ & $24$\\
+$E_8$ & $8$ & $1$ & $2$ & $2$ & $\pi/2$ & $240$\\
+$\Lambda_{24}$ & $24$ & $1$ & $4$ & $4$ & $\pi/3$ & $196560$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $\vartheta_3(z)=\sum_{j\in\Z}e^{-\pi zj^2}$; for $\vartheta_2$ shift $j$
+by $1/2$, and for $\vartheta_4$ multiply the unshifted terms by $(-1)^j$.
+Suppress the argument $z$ when unchanged. The checks use
+\[
+\begin{aligned}
+ \Theta_{\Z^n}&=\vartheta_3^n, &
+ \Theta_{D_4}&=(\vartheta_3^4+\vartheta_4^4)/2,\\
+ \Theta_{A_2}&=\vartheta_3(2z)\vartheta_3(6z)+\vartheta_2(2z)\vartheta_2(6z), &
+ \Theta_{E_8}&=(\vartheta_2^8+\vartheta_3^8+\vartheta_4^8)/2,
+\end{aligned}
+\]
+\[
+ \Theta_{\Lambda_{24}}=\Theta_{E_8}^3-720(\vartheta_2\vartheta_3\vartheta_4/2)^8.
+\]
+In the table order put $k_L=1,3,2,1,1$, respectively. The dual theta series
+is $\Theta_L(z/k_L)$, so the normalization to check is
+\begin{equation}\label{eq:finite}
+ \Theta_L(z)=d^{-1}z^{-m}\Theta_L(1/(k_L z)).
+\end{equation}
+
+For $A_2$ take the rectangular lattice of spacings $\sqrt2,\sqrt6$ and its
+simultaneous half-shift. The dual has the same two-coset description with
+spacings $2/\sqrt2,2/\sqrt6$, giving the scale after interchanging axes.
+For $D_j=\{v\in\Z^j:\sum v_i\text{ even}\}$ project onto even parity.
+The dual consists of $\Z^j$ and its all-half shift. On $D_4$ the block diagonal
+map with two blocks $\tfrac12\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+maps into the dual and scales lengths by $1/\sqrt2$; covolumes give equality.
+Adjoining the all-half shift to $D_8$ gives an integral lattice of covolume one,
+hence self-dual. The alternating shifted one-coordinate sum vanishes by pairing
+$j$ with $-1-j$, giving the displayed $E_8$ series.
+
+\paragraph{The parity character.}
+At $b=0$ omission of the sign in \eqref{eq:pair} would give
+$\Theta_L(a/2)\Theta_L(2a)$ by Poisson summation, instead of $\Theta_L(a)^2$.
+The difference is twice the positive sum over odd pairings, with the same
+prefactor as in \eqref{eq:pair}. Such a pair exists by choosing a basis vector
+and its dual. For $b=1$ the unsigned sum factors the same way for integral
+lattices, since $L\subset L^*$. The phase in $\Theta_L(a+i)$ is trivial on
+even lattices but gives $\vartheta_4(a)^n$ for $\Z^n$. These are separate
+tests of the half-shift sign, not an appeal to logarithmic convexity.
+
+\section{The finite summations}
+\subsection{A direct twenty-four-dimensional check}
+For clarity we give the coset description behind the largest computation.
+Take the twelve binary coefficient rows of
+$X^j(1+X+X^5+X^6+X^7+X^9+X^{11})$, $0\le j<12$, in positions $0$ through
+$22$, and append a parity bit to each. The rows are independent by their
+lowest powers. Enumerating the $2^{12}$ sums gives the weight polynomial
+\[
+ \mathcal W(a,b)=a^{24}+759a^{16}b^8+2576a^{12}b^{12}+759a^8b^{16}+b^{24}.
+\]
+The code $\mathcal C$ is doubly even and self-dual: intersections have even
+size by the weight formula for a binary sum, and the dimension is $12$.
+For $\mathbf1$ the all-ones vector take
+\[
+ \Lambda_{24}=\left\{\sqrt2\,(u+c/2+h\mathbf1/4):
+ u\in\Z^{24},\ c\in\mathcal C,\ h\in\{0,1\},\ \sum_i u_i\equiv h\pmod2\right\}.
+\]
+When adding two labels, the carry from two odd shifts uses $\mathbf1\in\mathcal C$;
+the remaining integer carry has even coordinate sum since code weights are
+divisible by four. The resulting finite union of cosets is closed under
+addition and hence is a group modulo $\sqrt2 D_{24}$. The $2\cdot4096$
+distinct cosets give covolume $2^{13}/(2\cdot4096)=1$. Expanding the squared
+norm modulo $2$ leaves $h\sum_i u_i+3h^2\equiv0$. Thus the lattice is even,
+integral by polarization, and self-dual.
+
+For $h=0$, the first nonzero squared norm is $4$, attained by two unit entries
+of $u$ when $c=0$, or by choosing signs on an octad subject to parity. For
+$h=1$, write a vector as $(4u+2c+\mathbf1)/\sqrt8$. All absolute entries in
+the numerator equal to one would force $u=-c$ of even sum. Changing one to
+absolute value three fixes the parity and gives squared norm $4$. The total
+is $4\binom{24}2+759\cdot128+4096\cdot24=196560$.
+
+To verify the theta identity, put $a=\vartheta_3(2z)$, $b=\vartheta_2(2z)$,
+$U=a^2+b^2$, $V=2ab$, $W_0=a^2-b^2$. Splitting sum and difference indices by
+parity gives $(\vartheta_3^2,\vartheta_2^2,\vartheta_4^2)=(U,V,W_0)$. For
+the shift $1/4$ at $2z$ the ordinary and alternating sums square to
+$\vartheta_2\vartheta_3/2$ and $\vartheta_2\vartheta_4/2$: in the two-index
+square the sum becomes a half-integer and the difference an integer, with
+matching index parities. The shift $3/4$ reverses only the alternating sign,
+which cancels over an even-weight word. Projecting $\sum u_i$ onto parity $h$
+now gives
+\[
+ 2\Theta_{\Lambda_{24}}=\mathcal W(a,b)+(a^4-b^4)^6+V^6(U^6-W_0^6).
+\]
+Substitution agrees with Section~17 by expansion, or by comparing homogeneous
+polynomials of degree $24$ at $a=1$, $b=0,1,\ldots,24$ as in the script.
+
+For the mixed sum \eqref{eq:pair}, the script instead uses all ordered codeword
+pairs grouped by their four joint bit counts. These are determined by the two
+weights and the weight of the binary sum. For shifts with labels $h,g$ the two
+parity projections have coefficients $(-1)^{jh+kg}/4$ for $j,k\in\{0,1\}$.
+The parity character of \eqref{eq:pair} is evaluated as the product of the
+coordinate phases $e^{\pi i X Y}$. The signed sum is therefore evaluated
+directly, not obtained from the theta identity being checked.
+
+\subsection{Truncation and scaling}
+The matrix of $Q(X,Y)=aX^2/2+(Y-bX)^2/(2a)$ has determinant $1/4$ and trace
+$(a^2+b^2+1)/(2a)$. Bounding its smaller eigenvalue by determinant divided by
+trace gives
+\begin{equation}\label{eq:quad}
+ Q(X,Y)\ge\frac{a}{2(a^2+b^2+1)}(X^2+Y^2).
+\end{equation}
+With coordinate spacings $\alpha_1,\alpha_2$, let
+$c=\pi a\min(\alpha_1^2,\alpha_2^2)/(2(a^2+b^2+1))$.
+All index shifts have absolute value at most one. A shifted one-dimensional
+sum of $e^{-ct^2}$ is maximal at zero by Poisson summation, and the centered
+sum is at most $1+\sqrt{\pi/c}$ by integral comparison. Outside $[-K,K]$ the
+first possible distance is $K$ and successive squares increase by at least
+$2K+1$. Bounding two tails for each of two indices thus gives absolute error
+per coordinate pair at most
+\begin{equation}\label{eq:trunc}
+ E_K=4(1+\sqrt{\pi/c})\frac{e^{-cK^2}}{1-e^{-c(2K+1)}}.
+\end{equation}
+Use the smallest applicable $c$ and $U_0=(1+\sqrt{\pi/c})^2$. Telescoping the
+product gives $nU_0^{n-1}E_K$, to be multiplied by the total absolute coset
+weight (at most $4\cdot4096^2$ for the code calculation) and by
+$d^{-1}(2a)^{-m}$. This controls truncation, not ordinary roundoff.
+
+For the finite contraction tests the script uses an \emph{upper bound} on $M$.
+For $t\le1$ use $G(1)=\Theta_L(1)$; for $t\ge1$ maximize
+$t^me^{-mq(t-1)}f(1)$ at $\max(1,1/q)$. Dilation using the larger bound gives
+$M_{\rm scaled}\le1$, enough for \eqref{eq:contract} but not for the
+contradiction in Section~7.
+
+\section{Stable evaluation of the strip primitive}
+The derivative in \eqref{eq:primitive} is regular at both endpoints. Evaluating
+the two large terms near $1$ separately can nevertheless reverse the numerical
+sign in \eqref{eq:vertical}. Reflect the argument first: use $z=1-w$ if
+$\Re w>1/2$ and $z=w$ otherwise. In either case $\ell'(w)=\ell'(z)$. Near
+zero use the regular expansion
+\[
+ \ell'(z)=\frac1{1-z}-\pi^2 z\left(\frac16+\frac{7(\pi z)^2}{360}
+ +\frac{31(\pi z)^4}{15120}+\frac{127(\pi z)^6}{604800}+O(z^8)\right).
+\]
+The limiting value is $1$. In the integral for $D(w)$ it is the argument of
+$\ell'$ that is reflected, not the multiplier in $D'(v)=v\ell'(v)$.
+
+For a separate high-precision test let $\pi z/\sin(\pi z)=1+\sum_{j\ge1}c_jz^{2j}$.
+Reflection on the second half of the real integral gives
+$D(1)=\int_0^{1/2}\ell'(v)\dd v$. Integrating the regular series there and
+on the short vertical segment from $1$ to $1+iy$ gives, for $|y|<1$,
+\[
+ D(1)=\log 2-\sum_{j\ge1}\frac{c_j}{2j\,2^{2j}},\qquad
+ \Re D(1+iy)-D(1)=\sum_{j\ge1}\frac{c_j(-y^2)^j}{2j}.
+\]
+The regression at $s=1$, $y=0.01$ compares these evaluations with
+$D(1)=\log(\pi/2)$ and the exact positive drop from \eqref{eq:edges}:
+\[
+ (\log T-1)-(\log A(y)-pA(y))=I(A(y)/T)=3.3817779832716\ldots\times10^{-9}.
+\]
+The drop is of order $y^4$, consistent with the degeneracy at $p$.
+
+\paragraph{Reproduction and limits.}
+Run \texttt{python3 verify.py} for the 120-digit decimal regression, exact
+finite enumerations and floating-point diagnostics. The optional flags
+\texttt{--mpmath} and \texttt{--arb} add, respectively, direct 110-digit
+quadrature for the strip grid and 300-bit ball checks for selected constants,
+finite sums and endpoint samples. Narrow residual balls containing zero check
+consistency; the algebra proves the identities. Neither quadrature nor a finite
+grid proves a uniform estimate.
+
+For example, the script tests a continuous dual with no gap by taking
+$f(z)=e^{-mz/e}$ and pushing $(1+\cos(2\pi\langle v,w\rangle))\dd w$ forward
+under $w\mapsto\pi|w|^2/m$, where $\pi|v|^2=m/e$. Equation~\eqref{eq:gauss}
+gives \eqref{eq:cross} and $R(e)=1=\sup R$. Separate residue checks include
+an atom at the moving cutoff. As a negative control, for $\sigma=0.1$ the
+quadrature gives $(0.85e)^{30}K_{30,10^{-6}}(0.85)\simeq-0.14429$, outside
+the required positivity range. This deformation resolves the change in the
+integral; it is not claimed to satisfy \eqref{eq:strictcost}. The much smaller
+deformation $10^{-20}$ is used to sample the quadratic cost, not to specify a
+Hermite saving. None of these finite tests replaces independent proof review.
+
+\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+
+\begin{thebibliography}{9}
+\bibitem{AJ}
+N.~Afkhami-Jeddi, H.~Cohn, T.~Hartman, D.~de Laat and A.~Tajdini,
+\emph{High-dimensional sphere packing and the modular bootstrap},
+J. High Energy Phys. \textbf{2020} (2020), no.~12, article~066.
+\href{https://doi.org/10.1007/JHEP12(2020)066}{doi:10.1007/JHEP12(2020)066}.
+
+\bibitem{CE}
+H.~Cohn and N.~Elkies, \emph{New upper bounds on sphere packings I},
+Ann. of Math. (2) \textbf{157} (2003), 689--714.
+\href{https://doi.org/10.4007/annals.2003.157.689}{doi:10.4007/annals.2003.157.689}.
+
+\bibitem{CZ}
+H.~Cohn and Y.~Zhao, \emph{Sphere packing bounds via spherical codes},
+Duke Math. J. \textbf{163} (2014), 1965--2002.
+\href{https://doi.org/10.1215/00127094-2738857}{doi:10.1215/00127094-2738857}.
+
+\bibitem{KL}
+G.~A. Kabatyanskii and V.~I. Levenshtein,
+\emph{On bounds for packings on a sphere and in space},
+Probl. Peredachi Inf. \textbf{14} (1978), no.~1, 3--25;
+English translation, Problems Inform. Transmission \textbf{14} (1978), 1--17.
+
+\bibitem{Ten}
+\emph{Ten Advances in Mathematics and Theoretical Computer Science},
+research report, revision of August~6, 2026, Chapter~1,
+``Exponential Growth Rate of the Cohn--Elkies Sphere Packing Linear Program,''
+Theorem~1.1.
+
+\bibitem{BM}
+P.~Wu and Q.~Peng, \emph{A two-point Gaussian bound for the Berg\'e--Martinet
+constant}, Zenodo preprint (2026), concept DOI
+\href{https://doi.org/10.5281/zenodo.25391236}{10.5281/zenodo.25391236}.
+\end{thebibliography}
+\end{document}
