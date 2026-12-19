@@ -1,0 +1,1 @@
+HermiteBeyondPiSqLean.lean:31:for the Hermite constant"* (Qian Peng & Peiwei Wu), with zero `sorry`, zero custom axioms,

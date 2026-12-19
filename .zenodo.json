@@ -1,6 +1,6 @@
 {
   "title": "Sphere packing and a strict asymptotic bound for the Hermite constant",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-19",
@@ -17,17 +17,19 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "A one-sided gap estimate for positive Laplace-transform pairs and a closed-cone separation argument give limsup (Δ_n^CE)^(2/n) ≤ e/(2π). The resulting unrestricted sphere-packing exponent 0.604400544291677… strictly improves the classical 1978 Kabatyanskii–Levenshtein exponent. A separate lattice two-point estimate yields limsup γ_n/n &lt; 1/π² for the ordinary Hermite constant. No numerical lattice saving, strict unrestricted endpoint or separation from the optimal Cohn–Elkies bound is claimed.",
+  "description": "A one-sided gap estimate for positive Laplace-transform pairs and a closed-cone separation argument give limsup (Δ_n^CE)^(2/n) ≤ e/(2π). The resulting unrestricted sphere-packing exponent 0.604400544291677… strictly improves the classical 1978 Kabatyanskii–Levenshtein exponent. A separate lattice two-point estimate yields limsup γ_n/n < 1/π² for the ordinary Hermite constant. No numerical lattice saving, strict unrestricted endpoint, or separation from the optimal Cohn–Elkies bound is claimed.\n\nLean 4 Formalization (v1.2.0): The accompanying Lean 4 library HermiteBeyondPiSqLean (Lean 4.35.0, Mathlib rev 56a005855ea17e0b0958f73ec801ae140b0a1679, 22 source files, 23,557 lines) contains machine-checked proofs of Proposition 1, bounds (A), (B) (root and logarithmic forms), and (C) (strict limsup and eventual strict saving), together with scale invariance of the Cohn–Elkies bound, its dominance over unrestricted packing density, and the strict Kabatyanskii–Levenshtein comparison on [π/3, π/2], using the continuous real even decaying test functions of Section 9 (some intermediate asymptotics are replaced by sufficient inequalities; §§17–19 finite checks are separate). All 9 named results pass native definitional SpecGate checks (6 fully expanded into Mathlib primitives and 3 retaining concrete project definitions), with 0 sorry, 0 custom axioms, and 0 native_decide. Both Lean #print axioms and direct inspection of the exported environment (lean4export 3.1.0, 59,612 declarations) list strictly [propext, Classical.choice, Quot.sound]. The package passes lake --wfail build, leanchecker (standard and paranoid modes), and independent re-checking by the Rust kernel nanoda_bin 0.4.19 (zero typechecking errors; the 78 MB compressed NDJSON export is hosted on the matching GitHub release).",
   "keywords": [
     "sphere packing",
     "Cohn–Elkies bound",
     "Hermite constant",
     "geometry of numbers",
-    "Poisson summation"
+    "Poisson summation",
+    "Lean 4",
+    "formal verification"
   ],
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25393914",
+      "identifier": "10.5281/zenodo.25395035",
       "relation": "isNewVersionOf",
       "resource_type": "publication-preprint"
     },
@@ -37,5 +39,5 @@
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). This revision clarifies the prior result and strengthens the finite diagnostics without changing the theorem statements. The previous deposit and the cited companion preprint have distinct identifiers."
+  "notes": "Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). Version 1.2.0 adds the machine-checked Lean 4 formalization (HermiteBeyondPiSqLean, 22 files, 23,557 lines) and verification logs for all nine named results without altering any theorem statement or the original manuscript date."
 }

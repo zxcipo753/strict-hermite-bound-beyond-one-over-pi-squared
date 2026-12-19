@@ -1,0 +1,7 @@
+Checked 59612 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+
+real	2m27.081s
+user	2m22.142s
+sys	0m1.516s

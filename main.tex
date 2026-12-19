@@ -42,10 +42,6 @@
 
 \begin{document}
 \maketitle
-\begin{center}
-\small\color{ink}Revision of the preprint archived at
-\href{https://doi.org/10.5281/zenodo.25393914}{doi:10.5281/zenodo.25393914}
-\end{center}
 \begin{abstract}
 Let $f(z)$ and $z^{-n/2}(1+f(1/z))$ be Laplace transforms of positive
 measures. After normalization we bound the gap in the support of the first
@@ -126,6 +122,35 @@ involving pairs of lattice vectors, to contradict this fact. The two sides of
 the final integral have the same quadratic cost at zero; a strictly positive
 additional cost on the primal side decides the comparison. Sections~17--19
 describe finite checks, none of which is a premise of the theorem.
+
+\paragraph{Formalization.}
+The accompanying Lean~4 library \texttt{HermiteBeyondPiSqLean} (Lean~4.35.0,
+22~source files, 23{,}557~lines) contains machine-checked proofs of
+Proposition~1 and the bounds \eqref{thm:ce}, \eqref{thm:packing}, and
+\eqref{thm:lattice}, including both the root and logarithmic forms of
+\eqref{thm:packing} and the eventual strict saving in \eqref{thm:lattice}.
+It uses the continuous real even test functions of Section~\ref{sec:ce},
+with decay imposed on both the function and its Fourier transform. It also
+proves scale invariance of the Cohn--Elkies density bound, its dominance
+over unrestricted packing density, and the strict comparison with the
+classical Kabatyanskii--Levenshtein exponent on $[\pi/3,\pi/2]$. The strict
+lattice saving is not quantified. Some intermediate asymptotics are
+replaced by sufficient inequalities; the decimal enclosures and finite
+checks in Sections~17--19 are separate from the Lean proofs. The
+accompanying \texttt{SpecGate} module checks definitional agreement of all
+nine named results (six fully expanded into Mathlib primitives and three
+retaining concrete project definitions), and both Lean's
+\texttt{\#print axioms} reports and direct inspection of the exported
+environment (\texttt{lean4export}~3.1.0, 59{,}612~declarations) list only
+the three standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}, with no \texttt{sorry}, no custom axioms, and no
+\texttt{native\_decide}. The package passes \texttt{lake --wfail build},
+\texttt{leanchecker} (standard and paranoid modes), and independent
+re-checking of the exported environment by the Rust kernel
+\texttt{nanoda\_bin} (0.4.19, zero typechecking errors under the
+three-axiom allowlist; its single post-check pretty-printer message
+\texttt{Unable to print axioms} is preserved in the archived log alongside
+the direct export axiom inventory).
 
 \part{A one-sided gap and sphere packing}
 \section{Positive measures and the crossing relation}
@@ -1374,7 +1399,7 @@ test samples an expansion with dual target $-1/2$; the ball test brackets the
 zero saddle and evaluates eight primal samples. Neither determines a uniform
 saving for the Hermite constant.
 
-\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, Lean 4 formalization, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
 
 \begin{thebibliography}{9}
 \bibitem{AJ}

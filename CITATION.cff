@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the preferred preprint reference when using the manuscript or its verification code."
+message: "Please cite the preferred preprint reference when using the manuscript, Lean 4 formalization, or verification code."
 title: "Sphere packing and a strict asymptotic bound for the Hermite constant"
-version: "1.1.0"
+version: "1.2.0"
 type: software
 authors:
   - family-names: Peng
@@ -15,12 +15,14 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-abstract: "Verification code accompanying the preprint on a one-sided gap estimate for sphere packing and a lattice-specific strict asymptotic bound for the ordinary Hermite constant."
+abstract: "Manuscript, Python verification suite, and Lean 4 formalization (HermiteBeyondPiSqLean) for a one-sided gap estimate for sphere packing and a lattice-specific strict asymptotic bound for the ordinary Hermite constant."
 keywords:
   - sphere packing
   - Cohn–Elkies bound
   - Hermite constant
   - Poisson summation
+  - Lean 4
+  - formal verification
 preferred-citation:
   type: article
   status: preprint
@@ -32,5 +34,5 @@ preferred-citation:
       given-names: Peiwei
   year: 2026
   month: 12
-  version: "1.1.0"
-  notes: "Preprint dated December 19, 2026. DOI 10.5281/zenodo.25393914 identifies the preceding deposit, not this revision. Corresponding author: Qian Peng."
+  doi: "10.5281/zenodo.25393913"
+  notes: "Preprint dated December 19, 2026 (Concept DOI 10.5281/zenodo.25393913). Corresponding author: Qian Peng."

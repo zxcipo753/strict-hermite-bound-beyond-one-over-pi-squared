@@ -1,0 +1,36 @@
+ℹ [3212/3214] Replayed HermiteBeyondPiSqLean.Audit
+info: HermiteBeyondPiSqLean/Audit.lean:15:0: 'HermiteBeyondPiSq.prop_oneSidedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:16:0: 'HermiteBeyondPiSq.thm_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:17:0: 'HermiteBeyondPiSq.thm_B_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:18:0: 'HermiteBeyondPiSq.thm_B_log2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:19:0: 'HermiteBeyondPiSq.thm_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:20:0: 'HermiteBeyondPiSq.thm_C_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:21:0: 'HermiteBeyondPiSq.thm_CE_dominates_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:22:0: 'HermiteBeyondPiSq.thm_DeltaCE_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:23:0: 'HermiteBeyondPiSq.thm_KL_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:26:0: 'HermiteBeyondPiSq.dual_envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:27:0: 'HermiteBeyondPiSq.reconstruction_moving_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:28:0: 'HermiteBeyondPiSq.closed_cone_laplace_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:29:0: 'HermiteBeyondPiSq.lattice_arc_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:30:0: 'HermiteBeyondPiSq.tilted_primal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:31:0: 'HermiteBeyondPiSq.tilted_high_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:32:0: 'HermiteBeyondPiSq.tilted_low_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:33:0: 'HermiteBeyondPiSq.tilted_zero_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:36:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_prop_oneSidedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:37:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:38:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_B_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:39:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_B_log2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:40:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:41:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_C_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:42:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_KL_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:43:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_CE_dominates_packing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: HermiteBeyondPiSqLean/Audit.lean:44:0: 'HermiteBeyondPiSq.SpecGate.native_rfl_thm_DeltaCE_scale_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3214 jobs).
+
+real	0m6.628s
+user	0m3.785s
+sys	0m2.282s

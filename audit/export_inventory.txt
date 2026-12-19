@@ -1,0 +1,29 @@
+# Direct Export Environment Inventory
+export_uncompressed_sha256: 62cd055170a3d80c9aaa018246c8905c2e07310549140e85d01b995a49d75eb0
+export_gzipped_sha256:      4d52366b849618283da4d62727c96bad07ec3d166769711d73efe9abdc165b7d
+meta: {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc", "version": "4.35.0"}}
+axioms_count: 3
+axioms: ['propext', 'Quot.sound', 'Classical.choice']
+hermite_project_decls: 743
+
+[Headline Theorems]
+  HermiteBeyondPiSq.prop_oneSidedGap: thm
+  HermiteBeyondPiSq.thm_A: thm
+  HermiteBeyondPiSq.thm_B_rate: thm
+  HermiteBeyondPiSq.thm_B_log2: thm
+  HermiteBeyondPiSq.thm_C: thm
+  HermiteBeyondPiSq.thm_C_eventually: thm
+  HermiteBeyondPiSq.thm_CE_dominates_packing: thm
+  HermiteBeyondPiSq.thm_DeltaCE_scale_invariant: thm
+  HermiteBeyondPiSq.thm_KL_comparison: thm
+
+[Expanded SpecGate Theorems]
+  HermiteBeyondPiSq.SpecGate.native_rfl_prop_oneSidedGap: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_A: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_B_log2: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_B_rate: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_C: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_CE_dominates_packing: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_C_eventually: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_DeltaCE_scale_invariant: thm
+  HermiteBeyondPiSq.SpecGate.native_rfl_thm_KL_comparison: thm
